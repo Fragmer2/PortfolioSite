@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bohdan | Full-Stack Developer & Minecraft Creator</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #0e0a14;
+            --surface: #1a1422;
+            --accent: #bb86fc;
+            --accent-glow: rgba(187, 134, 252, 0.3);
+            --text: #e0dde8;
+            --text-secondary: #a099b3;
+            --warning: #cf6679;
+            --border: rgba(255, 255, 255, 0.06);
+            --font-mono: 'JetBrains Mono', monospace;
+            --font-sans: 'Inter', sans-serif;
+            --transition: 0.3s ease;
+        }
+
+        html {
+            /* убрали scroll-behavior, будет кастомный */
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.55;
+            pointer-events: none;
+        }
+
+        /* ===== NAVIGATION ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(14, 10, 20, 0.75);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .navbar .logo {
+            font-family: var(--font-mono);
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--accent);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            font-family: var(--font-mono);
+            transition: color var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-social {
+            display: flex;
+            gap: 1rem;
+            margin-left: 2rem;
+        }
+
+        .nav-social a {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            transition: color var(--transition), transform var(--transition);
+        }
+
+        .nav-social a:hover {
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* По умолчанию соцсети в меню скрыты, показываем отдельный десктопный блок */
+        .nav-links .nav-social {
+            display: none;
+        }
+
+        .desktop-social {
+            display: flex;
+            gap: 1rem;
+            margin-left: 2rem;
+        }
+
+        .burger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .burger span {
+            width: 24px;
+            height: 2px;
+            background: var(--accent);
+            transition: var(--transition);
+        }
+
+        /* ===== SECTIONS ===== */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 5rem;
+        }
+
+        .hero-greeting {
+            font-family: var(--font-mono);
+            color: var(--accent);
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .hero-title {
+            font-family: var(--font-mono);
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            color: #fff;
+            min-height: 1.2em;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            border-radius: 6px;
+            font-family: var(--font-mono);
+            font-weight: 600;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+            transition: all var(--transition);
+            border: 2px solid transparent;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: #0e0a14;
+            border-color: var(--accent);
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            color: var(--accent);
+            box-shadow: 0 0 18px var(--accent-glow);
+        }
+
+        .btn-outline {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--accent);
+            color: #0e0a14;
+        }
+
+        .terminal-prompt {
+            margin-top: 3rem;
+            font-family: var(--font-mono);
+            color: var(--text-secondary);
+        }
+
+        .terminal-input-line {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        #terminal-input {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            outline: none;
+            width: 220px;
+            transition: border-color var(--transition);
+        }
+
+        #terminal-input:focus {
+            border-color: var(--accent);
+        }
+
+        #terminal-output {
+            color: var(--warning);
+            margin-top: 0.5rem;
+            font-family: var(--font-mono);
+            min-height: 1.2em;
+            opacity: 0.9;
+        }
+
+        /* ===== ABOUT ===== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-avatar {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #bb86fc, #d0a9ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-mono);
+            font-size: 4rem;
+            font-weight: 700;
+            color: #0e0a14;
+            border: 3px solid var(--accent);
+            box-shadow: 0 0 30px var(--accent-glow);
+            margin: 0 auto;
+            object-fit: cover;
+        }
+
+        .about-content h2 {
+            font-family: var(--font-mono);
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .about-content p {
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+        }
+
+        .about-stats {
+            display: flex;
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: var(--font-mono);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            font-family: var(--font-mono);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ===== PROJECTS ===== */
+        .section-title {
+            font-family: var(--font-mono);
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 2.5rem;
+            font-weight: 600;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--surface);
+            border-left: 3px solid var(--accent);
+            padding: 2rem;
+            border-radius: 8px;
+            transition: transform var(--transition), box-shadow var(--transition);
+            position: relative;
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 24px rgba(187, 134, 252, 0.15);
+        }
+
+        .project-icon {
+            font-size: 1.8rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .project-card h3 {
+            font-family: var(--font-mono);
+            font-size: 1.3rem;
+            margin-bottom: 0.4rem;
+            color: #fff;
+        }
+
+        .project-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .tag {
+            background: rgba(187, 134, 252, 0.12);
+            color: var(--accent);
+            padding: 0.2rem 0.7rem;
+            border-radius: 4px;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            border: 1px solid rgba(187, 134, 252, 0.25);
+        }
+
+        .project-link {
+            display: inline-block;
+            margin-top: 0.8rem;
+            color: var(--text-secondary);
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            text-decoration: none;
+            transition: color var(--transition);
+            border-bottom: 1px dashed transparent;
+        }
+
+        .project-link:hover {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
+
+        /* Галерея миниатюр */
+        .project-thumbs {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .project-thumb {
+            width: 80px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 4px;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+            filter: brightness(0.9);
+        }
+
+        .project-thumb:hover {
+            transform: scale(1.08);
+            border-color: var(--accent);
+            filter: brightness(1.1);
+        }
+
+        /* ===== LIGHTBOX ===== */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .lightbox.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: 90vw;
+            max-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-image {
+            max-width: 90vw;
+            max-height: 85vh;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 0 40px rgba(187, 134, 252, 0.25);
+            transform: scale(0.95);
+            transition: transform 0.3s ease;
+        }
+
+        .lightbox.active .lightbox-image {
+            transform: scale(1);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .lightbox-close:hover {
+            color: var(--accent);
+        }
+
+        .lightbox-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.08);
+            border: none;
+            color: #fff;
+            font-size: 2.5rem;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: background 0.2s ease;
+            backdrop-filter: blur(4px);
+        }
+
+        .lightbox-arrow:hover {
+            background: rgba(187, 134, 252, 0.35);
+        }
+
+        .lightbox-arrow.prev {
+            left: -60px;
+        }
+
+        .lightbox-arrow.next {
+            right: -60px;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            border-top: 1px solid var(--border);
+            font-family: var(--font-mono);
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .footer .social-links {
+            margin: 1rem 0 0.5rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        .footer .social-links a {
+            color: var(--text-secondary);
+            font-size: 1.3rem;
+            transition: color var(--transition), transform var(--transition);
+        }
+
+        .footer .social-links a:hover {
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* ===== CURSOR ===== */
+        .cursor {
+            display: inline-block;
+            width: 3px;
+            background: var(--accent);
+            animation: blink 1s infinite;
+            margin-left: 3px;
+            height: 1.2em;
+        }
+
+        @keyframes blink {
+            0%, 45% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 4px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .about-avatar {
+                width: 140px;
+                height: 140px;
+                font-size: 3rem;
+            }
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: rgba(14, 10, 20, 0.95);
+                backdrop-filter: blur(20px);
+                padding: 2rem;
+                gap: 1.5rem;
+                border-bottom: 1px solid var(--border);
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .burger {
+                display: flex;
+            }
+            .desktop-social {
+                display: none;
+            }
+            .nav-links .nav-social {
+                display: flex;
+                gap: 1rem;
+                justify-content: center;
+                margin: 0;
+            }
+            .lightbox-arrow.prev {
+                left: -10px;
+            }
+            .lightbox-arrow.next {
+                right: -10px;
+            }
+            .project-thumb {
+                width: 60px;
+                height: 45px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- ===== НАВИГАЦИЯ ===== -->
+    <nav class="navbar">
+        <a href="#" class="logo">Bohdan</a>
+
+        <div class="nav-links" id="navLinks">
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#footer">Contact</a>
+            <div class="nav-social">
+                <a href="https://github.com/Fragmer2" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://discord.gg/3qm57rAB6v" target="_blank" aria-label="Discord"><i class="fab fa-discord"></i></a>
+                <a href="https://www.youtube.com/@Brae-r9e" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+
+        <div class="burger" id="burger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <div class="desktop-social">
+            <a href="https://github.com/Fragmer2" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://discord.gg/3qm57rAB6v" target="_blank" aria-label="Discord"><i class="fab fa-discord"></i></a>
+            <a href="https://www.youtube.com/@Brae-r9e" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+    </nav>
+
+ 
+    <!-- Canvas и навигация остаются такими же -->
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="home">
+        <p class="hero-greeting">Hey, I'm</p>
+        <h1 class="hero-title" id="hero-title"></h1>
+        <p class="hero-subtitle">Full-Stack Developer & Minecraft Creator. 18 y.o. Ukrainian in Iowa. Building servers, web apps & plugins from scratch.</p>
+        <div class="hero-buttons">
+            <a href="#projects" class="btn btn-primary">View Projects</a>
+            <a href="#footer" class="btn btn-outline">Get in Touch</a>
+        </div>
+        <div class="terminal-prompt">
+            <span style="color: var(--text-secondary);">Try typing: <span style="color: var(--accent);">about, projects, plugins, help</span></span>
+            <div class="terminal-input-line">
+                <input type="text" id="terminal-input" placeholder="Type a command..." autocomplete="off">
+            </div>
+            <div id="terminal-output"></div>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section id="about">
+        <div class="about-grid">
+            <!-- Фото профиля: пока заглушка, замени на своё -->
+            <img class="about-avatar" src="SeniorPictureSquare.jpg" alt="Bohdan">
+            <div class="about-content">
+                <h2>About me</h2>
+                <p>I'm Bohdan, an 18-year-old Ukrainian living in Iowa. I love coding, sports, and building things with my hands. My faith in Jesus Christ is at the center of everything I do.</p>
+                <p>I'm a high school senior at Western Christian High School, graduating in May 2026. I plan to study Computer Science at Dordt University. For several years I've been creating everything from school café ordering systems to full Minecraft servers and public plugins.</p>
+                <div class="about-stats">
+                    <div class="stat-item"><span class="stat-number">3+</span><span class="stat-label">Years exp.</span></div>
+                    <div class="stat-item"><span class="stat-number">1</span><span class="stat-label">Server</span></div>
+                    <div class="stat-item"><span class="stat-number">100%</span><span class="stat-label">Self-made</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PROJECTS ===== -->
+    <section id="projects">
+        <h2 class="section-title">Projects</h2>
+        <div class="projects-grid">
+
+            <!-- SnackShack (CoffeShop) -->
+            <div class="project-card">
+                <i class="fas fa-mug-hot project-icon"></i>
+                <h3>SnackShack</h3>
+                <p>Full e‑commerce ordering system for my school's café. Used daily by real students (support ended Jan 1, 2026).</p>
+                <div class="tech-tags">
+                    <span class="tag">JavaScript</span> <span class="tag">Node.js</span> <span class="tag">MySQL</span> <span class="tag">Stripe</span> <span class="tag">HTML/CSS</span>
+                </div>
+                <div class="project-thumbs">
+                    <img src="CoffeShop1.png" alt="SnackShack 1" class="project-thumb">
+                    <img src="CoffeShop2.png" alt="SnackShack 2" class="project-thumb">
+                    <img src="CoffeShop3.png" alt="SnackShack 3" class="project-thumb">
+                    <img src="CoffeShop4.png" alt="SnackShack 4" class="project-thumb">
+                </div>
+                <a href="https://wc-snackshack.net" target="_blank" class="project-link">wc-snackshack.net →</a>
+            </div>
+
+            <!-- BoDa Website -->
+            <div class="project-card">
+                <i class="fas fa-globe project-icon"></i>
+                <h3>BoDa Website</h3>
+                <p>Modern website for my Minecraft server with donation store, animations, and responsive design. Built entirely from scratch.</p>
+                <div class="tech-tags">
+                    <span class="tag">HTML5</span> <span class="tag">CSS3</span> <span class="tag">JavaScript</span> <span class="tag">Responsive</span>
+                </div>
+                <div class="project-thumbs">
+                    <img src="MineServerWebSite1.png" alt="BoDa site 1" class="project-thumb">
+                    <img src="MineServerWebSite2.png" alt="BoDa site 2" class="project-thumb">
+                    <img src="MineServerWebSite3.png" alt="BoDa site 3" class="project-thumb">
+                    <img src="MineServerWebSite4.png" alt="BoDa site 4" class="project-thumb">
+                </div>
+                <a href="https://boda-server.infy.uk" target="_blank" class="project-link">boda-server.infy.uk →</a>
+            </div>
+
+            <!-- BoDa Minecraft Server -->
+            <div class="project-card">
+                <i class="fas fa-cubes project-icon"></i>
+                <h3>BoDa Server</h3>
+                <p>Multiplayer Minecraft server with custom game modes, economy, and hand-written plugins. VPS hosting, web store, solo project.</p>
+                <div class="tech-tags">
+                    <span class="tag">Java</span> <span class="tag">Spigot/Paper</span> <span class="tag">MySQL</span> <span class="tag">Linux</span>
+                </div>
+                <div class="project-thumbs">
+                    <img src="MineServer1.png" alt="BoDa server 1" class="project-thumb">
+                    <img src="MineServer2.png" alt="BoDa server 2" class="project-thumb">
+                    <img src="MineServer3.png" alt="BoDa server 3" class="project-thumb">
+                </div>
+                <a href="#" class="project-link">Private project</a>
+            </div>
+
+            <!-- SpawnChestPlugin -->
+            <div class="project-card">
+                <i class="fas fa-box-open project-icon"></i>
+                <h3>SpawnChestPlugin</h3>
+                <p>Automatic treasure chest events, legendary items, visual loot editor, 10 languages. Supports Minecraft 1.18 – 26.1.</p>
+                <div class="tech-tags">
+                    <span class="tag">Java</span> <span class="tag">Paper API</span> <span class="tag">YAML</span>
+                </div>
+                <div class="project-thumbs">
+                    <img src="ChestSpawn1.png" alt="Chest plugin 1" class="project-thumb">
+                    <img src="ChestSpawn2.png" alt="Chest plugin 2" class="project-thumb">
+                    <img src="ChestSpawn3.png" alt="Chest plugin 3" class="project-thumb">
+                </div>
+                <a href="https://modrinth.com/plugin/chest-spawn" target="_blank" class="project-link">Modrinth →</a>
+            </div>
+
+            <!-- MobMoney -->
+            <div class="project-card">
+                <i class="fas fa-coins project-icon"></i>
+                <h3>MobMoney</h3>
+                <p>Kill mobs, earn money. Vault integration, PvP stealing, fully configurable. Lightweight economy plugin.</p>
+                <div class="tech-tags">
+                    <span class="tag">Java</span> <span class="tag">Bukkit/Spigot</span> <span class="tag">Vault</span>
+                </div>
+                <div class="project-thumbs">
+                    <img src="MobMoney1.png" alt="MobMoney 1" class="project-thumb">
+                    <img src="MobMoney2.png" alt="MobMoney 2" class="project-thumb">
+                </div>
+                <a href="https://modrinth.com/plugin/mobmoney" target="_blank" class="project-link">Modrinth →</a>
+            </div>
+
+            <!-- UniversalConfigHub -->
+            <div class="project-card">
+                <i class="fas fa-sliders-h project-icon"></i>
+                <h3>UniversalConfigHub</h3>
+                <p>Web dashboard to manage all your Paper plugin configs. Validation, backups, audit log – directly from localhost.</p>
+                <div class="tech-tags">
+                    <span class="tag">Java</span> <span class="tag">Paper</span> <span class="tag">Web UI</span>
+                </div>
+                <div class="project-thumbs">
+                    <img src="ConfigHub1.png" alt="ConfigHub 1" class="project-thumb">
+                    <img src="ConfigHub2.png" alt="ConfigHub 2" class="project-thumb">
+                </div>
+                <a href="https://modrinth.com/plugin/uch-universal-config-hub" target="_blank" class="project-link">Modrinth →</a>
+            </div>
+
+            <!-- Learning Platform -->
+            <div class="project-card">
+                <i class="fas fa-graduation-cap project-icon"></i>
+                <h3>Learning Platform</h3>
+                <p>School project: an interactive blog-style platform with HTML/CSS lessons, progress tracking, and clean UI.</p>
+                <div class="tech-tags">
+                    <span class="tag">HTML/CSS</span> <span class="tag">JavaScript</span> <span class="tag">GitHub Pages</span>
+                </div>
+                <div class="project-thumbs">
+                    <img src="LearningPlatform1.png" alt="Learning platform 1" class="project-thumb">
+                    <img src="LearningPlatform2.png" alt="Learning platform 2" class="project-thumb">
+                </div>
+                <a href="https://fragmer2.github.io/CollageCompositionBlogSite/" target="_blank" class="project-link">Live demo →</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer и Lightbox остаются без изменений -->
+    <!-- ... -->
+         <!-- ===== FOOTER ===== -->
+    <footer class="footer" id="footer">
+        <p>&copy; 2026 Bohdan Stepantsov — Built with prayers &amp; code</p>
+        <div class="social-links">
+            <a href="https://github.com/Fragmer2" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://discord.gg/3qm57rAB6v" target="_blank" aria-label="Discord"><i class="fab fa-discord"></i></a>
+            <a href="https://www.youtube.com/@Brae-r9e" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="https://modrinth.com/user/bogdan6736" target="_blank" aria-label="Modrinth"><i class="fas fa-download"></i></a>
+        </div>
+        <p style="margin-top: 0.5rem; color: var(--text-secondary);">
+            Discord community: <a href="https://discord.gg/3qm57rAB6v" style="color: var(--accent);">discord.gg/3qm57rAB6v</a>
+        </p>
+    </footer>
+
+    <!-- ===== LIGHTBOX ===== -->
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-content">
+            <button class="lightbox-close" id="lightbox-close">&times;</button>
+            <button class="lightbox-arrow prev" id="lightbox-prev">&#8249;</button>
+            <img src="" alt="Screenshot" class="lightbox-image" id="lightbox-img">
+            <button class="lightbox-arrow next" id="lightbox-next">&#8250;</button>
+        </div>
+    </div>
+
+    <script>
+        // ===== ЧАСТИЦЫ =====
+        (function() {
+            const canvas = document.getElementById('particles-canvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+            const maxCount = 60;
+            const colors = ['#bb86fc', '#d0a9ff', '#9b6ef4', '#c3a0f5'];
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            class Particle {
+                constructor() { this.reset(); }
+                reset() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.size = Math.random() * 2.2 + 0.8;
+                    this.speedX = (Math.random() - 0.5) * 0.5;
+                    this.speedY = (Math.random() - 0.5) * 0.5;
+                    this.color = colors[Math.floor(Math.random() * colors.length)];
+                    this.opacity = Math.random() * 0.4 + 0.15;
+                }
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) this.reset();
+                }
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fillStyle = this.color;
+                    ctx.globalAlpha = this.opacity;
+                    ctx.fill();
+                }
+            }
+            for (let i = 0; i < maxCount; i++) particles.push(new Particle());
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => { p.update(); p.draw(); });
+                ctx.globalAlpha = 1;
+                requestAnimationFrame(animate);
+            }
+            animate();
+        })();
+
+        // ===== ПЕЧАТЬ ЗАГОЛОВКА =====
+        const heroTitle = document.getElementById('hero-title');
+        const name = 'Bohdan Stepantsov';
+        let index = 0;
+        let cursorElement = null;
+
+        function type() {
+            if (index < name.length) {
+                heroTitle.textContent = name.substring(0, index + 1);
+                index++;
+                if (!cursorElement) {
+                    cursorElement = document.createElement('span');
+                    cursorElement.className = 'cursor';
+                    heroTitle.appendChild(cursorElement);
+                }
+                setTimeout(type, 100);
+            } else {
+                if (cursorElement) {
+                    setTimeout(() => {
+                        if (cursorElement) cursorElement.remove();
+                        cursorElement = null;
+                    }, 1800);
+                }
+            }
+        }
+        setTimeout(type, 400);
+
+        // ===== КАСТОМНЫЙ ПЛАВНЫЙ СКРОЛЛ =====
+        function smoothScrollTo(target, offset = 80) {
+            const start = window.pageYOffset;
+            const end = target.getBoundingClientRect().top + start - offset;
+            const duration = 800;
+            let startTime = null;
+
+            function animation(currentTime) {
+                if (!startTime) startTime = currentTime;
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const ease = progress < 0.5 ? 4 * Math.pow(progress, 3) : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+                window.scrollTo(0, start + (end - start) * ease);
+                if (progress < 1) requestAnimationFrame(animation);
+            }
+            requestAnimationFrame(animation);
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) smoothScrollTo(target);
+            });
+        });
+
+        // ===== ТЕРМИНАЛ =====
+        const terminalInput = document.getElementById('terminal-input');
+        const terminalOutput = document.getElementById('terminal-output');
+
+        function executeCommand(cmd) {
+            terminalOutput.textContent = '';
+            switch(cmd) {
+                case 'about':
+                    smoothScrollTo(document.getElementById('about'));
+                    terminalOutput.textContent = 'Scrolling to About section...';
+                    break;
+                case 'projects':
+                    smoothScrollTo(document.getElementById('projects'));
+                    terminalOutput.textContent = 'Loading projects...';
+                    break;
+                case 'plugins':
+                    window.open('https://modrinth.com/user/bogdan6736', '_blank');
+                    terminalOutput.textContent = 'Opening Modrinth profile...';
+                    break;
+                case 'help':
+                    terminalOutput.textContent = 'Commands: about, projects, plugins, help';
+                    break;
+                default:
+                    terminalOutput.textContent = `"${cmd}" not recognised. Type "help".`;
+            }
+        }
+
+        terminalInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                const cmd = this.value.trim().toLowerCase();
+                this.value = '';
+                executeCommand(cmd);
+            }
+        });
+
+        // ===== ГАЛЕРЕЯ (ЛАЙТБОКС) =====
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxClose = document.getElementById('lightbox-close');
+        const lightboxPrev = document.getElementById('lightbox-prev');
+        const lightboxNext = document.getElementById('lightbox-next');
+
+        let currentImages = [];
+        let currentIndex = 0;
+
+        function openLightbox(images, idx) {
+            currentImages = images;
+            currentIndex = idx;
+            updateLightboxImage();
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+            lightboxImg.src = '';
+        }
+
+        function updateLightboxImage() {
+            if (currentImages.length > 0) {
+                lightboxImg.src = currentImages[currentIndex];
+            }
+            if (currentImages.length <= 1) {
+                lightboxPrev.style.display = 'none';
+                lightboxNext.style.display = 'none';
+            } else {
+                lightboxPrev.style.display = 'block';
+                lightboxNext.style.display = 'block';
+            }
+        }
+
+        function nextImage() {
+            currentIndex = (currentIndex + 1) % currentImages.length;
+            updateLightboxImage();
+        }
+
+        function prevImage() {
+            currentIndex = (currentIndex - 1 + currentImages.length) % currentImages.length;
+            updateLightboxImage();
+        }
+
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', function(e) {
+            if (e.target === lightbox) closeLightbox();
+        });
+        lightboxNext.addEventListener('click', nextImage);
+        lightboxPrev.addEventListener('click', prevImage);
+
+        document.addEventListener('keydown', function(e) {
+            if (!lightbox.classList.contains('active')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowRight') nextImage();
+            if (e.key === 'ArrowLeft') prevImage();
+        });
+
+        // Клик по миниатюрам
+        document.getElementById('projects').addEventListener('click', function(e) {
+            const thumb = e.target.closest('.project-thumb');
+            if (!thumb) return;
+            e.stopPropagation();
+            const thumbsContainer = thumb.closest('.project-thumbs');
+            const allThumbs = thumbsContainer.querySelectorAll('.project-thumb');
+            const imagesArray = Array.from(allThumbs).map(img => img.src);
+            const clickedIndex = Array.from(allThumbs).indexOf(thumb);
+            openLightbox(imagesArray, clickedIndex);
+        });
+
+        // ===== МОБИЛЬНОЕ МЕНЮ =====
+        const burger = document.getElementById('burger');
+        const navLinks = document.getElementById('navLinks');
+        burger.addEventListener('click', () => navLinks.classList.toggle('active'));
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 768) navLinks.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
