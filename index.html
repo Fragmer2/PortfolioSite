@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bohdan Stepantsov</title>
-<meta name="description" content="Bohdan Stepantsov: Computer Science student at Dordt University and founder of CampusGo. Web and mobile apps, a volleyball video studio, physics simulations and Minecraft plugins.">
+<meta name="description" content="Bohdan Stepantsov studies computer science at Dordt University and builds DordtDash volleyball tools, CampusGo, and Minecraft plugins.">
 <meta property="og:title" content="Bohdan Stepantsov">
-<meta property="og:description" content="CS student at Dordt University, founder of CampusGo. Projects, screenshots and links.">
+<meta property="og:description" content="Computer science student at Dordt University. See my work on DordtDash, CampusGo, and Minecraft plugins.">
 <meta property="og:image" content="img/volleyball/01.jpg">
 <link rel="icon" href="img/avatar.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,9 +30,6 @@ img{display:block;max-width:100%}
 /* header */
 .topbar{height:8px;background:var(--bar)}
 header{background:var(--card);border-bottom:1px solid var(--line)}
-.crumbs{font-size:14px;color:var(--ink);padding:18px 0 0}
-.crumbs a,.crumbs span{white-space:nowrap}
-.crumbs i{font-style:normal;color:var(--soft);margin:0 2px}
 .profile{display:flex;align-items:center;gap:20px;padding:34px 0 22px}
 .avatar{width:96px;height:96px;border-radius:50%;image-rendering:pixelated;flex:none;border:1px solid var(--line)}
 .who h1{font-size:26px;font-weight:400;color:var(--ink);line-height:1.2}
@@ -56,10 +53,6 @@ header{background:var(--card);border-bottom:1px solid var(--line)}
 section+section{margin-top:12px}
 
 /* stats */
-.stats{display:grid;grid-template-columns:repeat(3,1fr);padding:28px 30px}
-.stats b{display:block;font-size:24px;font-weight:400;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.1}
-.stats span{font-size:15px;color:var(--ink)}
-.stats small{display:block;font-size:12px;color:var(--soft)}
 
 /* intro */
 .intro p{margin-bottom:12px;color:var(--ink)}
@@ -90,6 +83,7 @@ section+section{margin-top:12px}
 .fig::after{content:"";position:absolute;inset:0;background:var(--hover) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' fill='none' stroke='white' stroke-width='2.4' viewBox='0 0 24 24'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='m15.5 15.5 6 6'/%3E%3C/svg%3E") center/26px no-repeat;opacity:0;transition:opacity .12s}
 .fig:hover::after,.fig:focus-visible::after{opacity:.88}
 .fig .more{position:absolute;inset:0;background:rgba(20,20,20,.55);color:#fff;font-size:20px;display:grid;place-items:center;z-index:1}
+.fig[hidden],.fig .mobile-more{display:none}
 .item h3{font-size:19px;font-weight:600;color:var(--ink);line-height:1.3}
 .meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0}
 .tag{background:var(--teal-bg);color:var(--teal);font-size:14px;padding:2px 9px}
@@ -148,8 +142,8 @@ aside .card-b{padding:20px 30px}
 footer{font-size:13px;color:var(--soft);padding:0 0 40px}
 
 /* lightbox */
-.lb{position:fixed;inset:0;background:rgba(12,12,12,.92);display:none;z-index:100;flex-direction:column;align-items:center;justify-content:center;padding:40px 70px}
-.lb.open{display:flex}
+.lb{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;background:rgba(12,12,12,.92);display:none;z-index:100;flex-direction:column;align-items:center;justify-content:center;padding:40px 70px}
+.lb[open]{display:flex}
 .lb img{max-width:100%;max-height:calc(100vh - 140px);object-fit:contain;background:#222}
 .lb p{color:#ddd;font-size:15px;margin-top:12px;text-align:center;max-width:760px}
 .lb p small{color:#999;margin-left:8px}
@@ -166,16 +160,16 @@ footer{font-size:13px;color:var(--soft);padding:0 0 40px}
 }
 @media (max-width:600px){
   .wrap{padding:0 12px}
-  .card-h,.card-b,.item,.stats,aside .card-b,.sub{padding-left:16px;padding-right:16px}
+  .card-h,.card-b,.item,aside .card-b,.sub{padding-left:16px;padding-right:16px}
   .figs{grid-template-columns:repeat(3,1fr)}
   .figs .fig:nth-child(n+4){display:none}
+  .fig .mobile-more{display:grid}
   .facts{grid-template-columns:repeat(2,1fr)}
   .facts div:nth-child(3){border-left:0}
   .facts div:nth-child(n+3){border-top:1px solid var(--line-soft)}
   .tabs{gap:22px}
   .avatar{width:72px;height:72px}
   .lb{padding:50px 8px}
-  .stats b{font-size:20px}
   td:nth-child(3),th:nth-child(3){display:none}
 }
 </style>
@@ -185,14 +179,11 @@ footer{font-size:13px;color:var(--soft);padding:0 0 40px}
 
 <header>
   <div class="wrap">
-    <nav class="crumbs" aria-label="Breadcrumb">
-      <a href="#">Home</a> <i>›</i> <span>Dordt University</span> <i>›</i> <span>Computer Science</span> <i>›</i> <span>Bohdan Stepantsov</span>
-    </nav>
     <div class="profile">
       <img class="avatar" src="img/avatar.jpg" alt="The Minecraft moon, my avatar">
       <div class="who">
         <h1>Bohdan Stepantsov</h1>
-        <p>Computer Science student at Dordt University · Founder of CampusGo · Sioux Center, Iowa</p>
+        <p>Computer science student and volleyball team manager at Dordt University · Sioux Center, Iowa</p>
       </div>
       <a class="contact-btn" href="#contact">Contact</a>
     </div>
@@ -212,17 +203,10 @@ footer{font-size:13px;color:var(--soft);padding:0 0 40px}
     <section id="about">
       <h2 class="sec-h">About</h2>
 
-      <div class="card stats">
-        <div><b>10</b><span>Projects</span></div>
-        <div><b id="dl-total">6,591</b><span>Plugin downloads</span><small>Modrinth, all plugins</small></div>
-        <div><b>3</b><span>Sites in use</span><small>campusgo.us · dordtdash.us · wc-snackshack.net</small></div>
-      </div>
-
       <div class="card intro">
-        <div class="card-h">Introduction</div>
         <div class="card-b">
-          <p>I'm Bohdan. Ukrainian, living in Iowa, studying Computer Science at Dordt University (class of 2030). I've been programming for a few years: an ordering system for my high school's café, Minecraft plugins that server owners around the world download, and now CampusGo, a food delivery service for Sioux Center that I run as a company.</p>
-          <p>I like the part where something I built is actually being used by people who don't know or care what it's written in. My faith in Jesus Christ is at the center of everything I do. When I'm not coding I'm probably running, playing volleyball, or building a PC.</p>
+          <p>I'm Bohdan. I grew up in Ukraine and now study computer science at Dordt University in Iowa. I manage volleyball at Dordt, which is where I got the idea for DordtDash. I wanted to call out stats while watching the match and fix any missed calls afterward.</p>
+          <p>Before Dordt, I built an ordering site for my high school café and wrote plugins for my Minecraft server. Outside of coding, I run long distances and play guitar for worship. My faith in Jesus is a big part of my life.</p>
 
           <div class="label">Skills and tools</div>
           <div class="chips">
@@ -241,12 +225,39 @@ footer{font-size:13px;color:var(--soft);padding:0 0 40px}
       <div class="card">
         <div class="card-h"><span>Projects (<span id="proj-count-2">10</span>)</span>
           <div class="filters" id="filters">
-            <button class="on" data-f="all">All</button>
-            <button data-f="apps">Apps</button>
-            <button data-f="research">Research</button>
-            <button data-f="minecraft">Minecraft</button>
+            <button class="on" data-f="all" aria-pressed="true">All</button>
+            <button data-f="apps" aria-pressed="false">Apps</button>
+            <button data-f="research" aria-pressed="false">Video &amp; physics</button>
+            <button data-f="minecraft" aria-pressed="false">Minecraft</button>
           </div>
         </div>
+
+        <!-- Volleyball -->
+        <article class="item" data-kind="research apps">
+          <div class="figs">
+            <button class="fig" data-src="img/volleyball/01.jpg" data-cap="3D flight: between two touches the ball is fitted with gravity, height and shadow"><img src="img/volleyball/01-t.jpg" alt="" loading="lazy"></button>
+            <button class="fig" data-src="img/volleyball/02.jpg" data-cap="Court map: everyone on the court seen from above, with the ball's path"><img src="img/volleyball/02-t.jpg" alt="" loading="lazy"></button>
+            <button class="fig" data-src="img/volleyball/03.jpg" data-cap="Player pose overlay"><img src="img/volleyball/03-t.jpg" alt="" loading="lazy"></button>
+            <button class="fig" data-src="img/volleyball/04.jpg" data-cap="Court calibration from visible lines"><img src="img/volleyball/04-t.jpg" alt="" loading="lazy"></button>
+            <button class="fig" data-src="img/volleyball/05.jpg" data-cap="Team and jersey number overlay"><img src="img/volleyball/05-t.jpg" alt="" loading="lazy"></button>
+            <button class="fig" data-src="img/volleyball/06.jpg" data-cap="Play or break: celebrations, time-outs and replays get cut out"><img src="img/volleyball/06-t.jpg" alt="" loading="lazy"></button>
+            <button class="fig" data-src="img/volleyball/07.jpg" data-cap="All layers together"><img src="img/volleyball/07-t.jpg" alt="" loading="lazy"></button>
+          </div>
+          <p class="credit">Match footage: Volleyball World broadcast, Brazil v Japan 2022, used for a non-commercial student demo.</p>
+          <h3>DordtDash · Volleyball stats and video review</h3>
+          <div class="meta"><span class="tag">Match stats</span><span class="tag line">Video prototype</span><time>Oct 2026 – now</time></div>
+          <div class="stack"><span>Node.js</span><span>SQLite</span><span>WebSockets</span><span>Python</span><span>ONNX Runtime</span><span>ffmpeg</span></div>
+          <p>During a match I can say “seven ace” or “twelve pass three” into my phone. DordtDash turns those calls into stats alongside the scoreboard. Afterward I can correct a call in Review, check the box score, and export it as CSV.</p>
+          <p>I'm also building a tool for reviewing match recordings. It shows the original video, player and ball tracks, and an overhead court map at the same point in the rally. I can link tracks to the roster and correct them when the tracker mixes up players.</p>
+          <details>
+            <summary>What I measured on my PC</summary>
+            <div>
+              <p>On one 20-minute broadcast clip with breaks skipped, the player-tracking pass dropped from 613 to 112 seconds and produced the same 554 tracks. The biggest changes were running the pose model on several players at once and skipping sections marked for cutting during video decoding.</p>
+              <p>The project page shows pre-rendered demos. I'm still testing how well the prototype handles a fixed camera in school gyms, especially when basketball and volleyball lines overlap.</p>
+            </div>
+          </details>
+          <div class="links"><a href="https://dordtdash.us/project" target="_blank" rel="noopener">Watch the video demos</a><span>Source is private</span></div>
+        </article>
 
         <!-- CampusGo -->
         <article class="item" data-kind="apps">
@@ -255,10 +266,10 @@ footer{font-size:13px;color:var(--soft);padding:0 0 40px}
             <button class="fig" data-src="img/campusgo/02.jpg" data-cap="The same page on a phone"><img src="img/campusgo/02-t.jpg" alt="" loading="lazy"></button>
             <button class="fig" data-src="img/campusgo/03.jpg" data-cap="Kitchen terminal: the tablet a restaurant keeps by its receipt printer"><img src="img/campusgo/03-t.jpg" alt="" loading="lazy"></button>
           </div>
-          <h3>CampusGo: local food delivery for towns the big apps skip</h3>
-          <div class="meta"><span class="tag">Web platform</span><span class="tag line">Live</span><time>Sep 2026 – now</time></div>
+          <h3>CampusGo · Local delivery in Sioux Center</h3>
+          <div class="meta"><span class="tag">Web platform</span><span class="tag line">Orders paused</span><time>Sep 2026 – now</time></div>
           <div class="stack"><span>Next.js 14</span><span>TypeScript</span><span>Supabase (Postgres)</span><span>Stripe Connect</span><span>Leaflet</span><span>Ubuntu VPS</span></div>
-          <p>Nobody delivers to Sioux Center, and most students don't have a car. CampusGo is my answer, and I run it as a company (CampusGo LLC). Restaurants keep their own prices, drivers keep every tip, and the platform charges a small flat fee per ticket instead of a percentage. One website serves customers, drivers, restaurants and staff.</p>
+          <p>I built CampusGo for local deliveries in Sioux Center. I designed the database, integrated Stripe, and deployed the app on a Linux server. The web app handles ordering, kitchen tickets, and driver dispatch.</p>
           <details>
             <summary>What's inside</summary>
             <div>
@@ -270,10 +281,10 @@ footer{font-size:13px;color:var(--soft);padding:0 0 40px}
                 <li>A finance page that shows where every cent of an order goes: restaurant, driver, platform</li>
               </ul>
               <h5>Where it started</h5>
-              <p>The first version was DordtDash, grocery runs for my campus. Instead of paying for your own trip, your order joined a scheduled run to the store, and delivery got cheaper for everyone as more people joined: $1.29 down to $0.69 per order when a run filled up.</p>
-              <h5>Two bugs that only showed up in production</h5>
-              <p><b>Emails that confirmed themselves.</b> Accounts went confirmed seconds after signup, but nobody got the email. The logs showed the link being opened 18 seconds after sending, from an address that wasn't the student's. The university's mail scanner opens every link to check it for malware, and it used up the one-time token. I switched to a six-digit code. A scanner can't type.</p>
-              <p><b>A counter that leaked.</b> The number of orders on each run came from a Postgres view that ran with its creator's privileges, so it read the orders table with row-level security off. Making it run as the caller would have been correct and useless: then each student would only see their own order, and a run with eight people would say "1 joined". I moved the count onto the run itself and keep it up to date with a trigger.</p>
+              <p>The delivery project started as a grocery-run service for students on campus. Students could join a scheduled trip to the store and split the delivery cost. That first version also used the DordtDash name, which I now use for the volleyball project.</p>
+              <h5>Two fixes from the campus pilot</h5>
+              <p><b>Sign-up codes.</b> The university mail scanner opened confirmation links before students could use them. I switched sign-up to a six-digit code students could enter themselves.</p>
+              <p><b>Shared order counts.</b> Students needed to see how many people had joined a run while individual orders stayed private. I stored the count on the run and used a database trigger to keep it up to date.</p>
             </div>
           </details>
           <div class="links"><a href="https://campusgo.us" target="_blank" rel="noopener">campusgo.us</a><span>Source is private</span></div>
@@ -290,41 +301,10 @@ footer{font-size:13px;color:var(--soft);padding:0 0 40px}
             <button class="fig" data-src="img/campusgo-app/06.jpg" data-cap="Driver: trip preview before taking a job"><img src="img/campusgo-app/06-t.jpg" alt="" loading="lazy"></button>
           </div>
           <h3>CampusGo for iOS and Android</h3>
-          <div class="meta"><span class="tag">Mobile app</span><time>Sep 2026 – now</time></div>
+          <div class="meta"><span class="tag">Mobile app</span><time>2026</time></div>
           <div class="stack"><span>Expo SDK 57</span><span>React Native</span><span>TypeScript</span><span>expo-router</span><span>Stripe PaymentSheet</span><span>EAS Build</span></div>
-          <p>One app for everyone. After sign-in it asks the website who you are and shows your part of it: customers get Food, Orders and Account; drivers get Jobs and Earnings; restaurants get Tickets, Menu and Payouts. There is no separate backend. The app talks to the same API as the website, and push notifications go straight to Apple and Google.</p>
+          <p>I built an Expo app for the same CampusGo backend. Customers can browse menus and follow an order, drivers can see available jobs and earnings, and restaurants can manage tickets, menus, and payouts.</p>
           <div class="links"><span>Source is private</span></div>
-        </article>
-
-        <!-- Volleyball -->
-        <article class="item" data-kind="research apps">
-          <div class="figs">
-            <button class="fig" data-src="img/volleyball/01.jpg" data-cap="3D flight: between two touches the ball is fitted with gravity, height and shadow"><img src="img/volleyball/01-t.jpg" alt="" loading="lazy"></button>
-            <button class="fig" data-src="img/volleyball/02.jpg" data-cap="Court map: everyone on the court seen from above, with the ball's path"><img src="img/volleyball/02-t.jpg" alt="" loading="lazy"></button>
-            <button class="fig" data-src="img/volleyball/03.jpg" data-cap="Pose: 17 body points for every player"><img src="img/volleyball/03-t.jpg" alt="" loading="lazy"></button>
-            <button class="fig" data-src="img/volleyball/04.jpg" data-cap="Court: the camera is calibrated from the court lines, no one marks them"><img src="img/volleyball/04-t.jpg" alt="" loading="lazy"></button>
-            <button class="fig" data-src="img/volleyball/05.jpg" data-cap="Teams and numbers: officials set apart, jersey numbers read off the shirts"><img src="img/volleyball/05-t.jpg" alt="" loading="lazy"></button>
-            <button class="fig" data-src="img/volleyball/06.jpg" data-cap="Play or break: celebrations, time-outs and replays get cut out"><img src="img/volleyball/06-t.jpg" alt="" loading="lazy"></button>
-            <button class="fig" data-src="img/volleyball/07.jpg" data-cap="All layers together"><img src="img/volleyball/07-t.jpg" alt="" loading="lazy"></button>
-          </div>
-          <p class="credit">Match footage: Volleyball World broadcast, Brazil v Japan 2022, used for a non-commercial student demo.</p>
-          <h3>Volleyball AI Studio: live stats by voice, and a computer that watches the match video</h3>
-          <div class="meta"><span class="tag">Research project</span><span class="tag line">Dordt University</span><time>Oct 2026 – now</time></div>
-          <div class="stack"><span>Node.js</span><span>SQLite</span><span>WebSockets</span><span>Python</span><span>ONNX Runtime</span><span>ffmpeg</span></div>
-          <p>A website for our college volleyball team. During a match, stat takers on the bench say stats out loud on their phones ("twelve pass three", "seven ace") and the scoreboard and box score update live on three phones at once. After the match, a video studio on one ordinary Windows PC watches the recording and finds the ball, the players and the court by itself.</p>
-          <details>
-            <summary>Results so far</summary>
-            <div>
-              <ul>
-                <li><b>The ball.</b> A detector, motion and a fine-tuned heatmap network, checked by a verifier trained on our own labels. On held-out checks it keeps 86% of real balls and drops 95% of the clutter.</li>
-                <li><b>3D flights from one camera.</b> Each flight between two touches is fitted with physics and drawn on a court map from above.</li>
-                <li><b>Rallies.</b> Trained on one half of a match, it found 58 of 64 rallies in the other half. In gyms it has never seen, it finds about 65–90%.</li>
-                <li><b>Two cameras.</b> Synced by their sound (GCC-PHAT), so a player one camera misses can be taken from the other.</li>
-              </ul>
-              <p>What I'm working on: getting it to work in ordinary school gyms with a single fixed camera, where volleyball lines are painted over basketball lines.</p>
-            </div>
-          </details>
-          <div class="links"><a href="https://dordtdash.us/project" target="_blank" rel="noopener">Project page with videos</a><span>Source is private</span></div>
         </article>
 
         <!-- Gaia BH1 -->
@@ -335,10 +315,10 @@ footer{font-size:13px;color:var(--soft);padding:0 0 40px}
             <button class="fig" data-src="img/gaia/03.jpg" data-cap="Swinging past Jupiter on the way out"><img src="img/gaia/03-t.jpg" alt="" loading="lazy"></button>
             <button class="fig" data-src="img/gaia/04.jpg" data-cap="The whole simulator: the timeline of 16 phases and the key numbers"><img src="img/gaia/04-t.jpg" alt="" loading="lazy"></button>
           </div>
-          <h3>Mission to Gaia BH1: how close to the speed of light can gravity get you?</h3>
-          <div class="meta"><span class="tag">Physics simulation</span><span class="tag line">Open source</span><time>Apr 2026</time></div>
+          <h3>Gaia BH1 mission simulator</h3>
+          <div class="meta"><span class="tag">Physics simulation</span><time>Apr 2026</time></div>
           <div class="stack"><span>JavaScript</span><span>Canvas 2D</span><span>Verlet integration</span></div>
-          <p>A physics project from my senior year. The idea: use gravity instead of fuel. A Venus flyby drops the probe toward the Sun, it burns at perihelion twice (the Oberth effect), uses Jupiter twice, and leaves for Gaia BH1, the nearest known black hole, 1,560 light-years away. There it makes three more burns at 85 km from the black hole, where it is already moving at more than half the speed of light. Every phase is simulated and drawn step by step.</p>
+          <p>For a senior-year physics project, I built a simulator to explore how flybys and engine burns change a hypothetical spacecraft’s speed. It steps through a route past Venus, the Sun, and Jupiter before modeling a close pass by Gaia BH1. The figures below are outputs of the simulation.</p>
           <div class="facts">
             <div><b>0.577c</b><small>speed at closest pass, 3 r<sub>s</sub> = 85 km</small></div>
             <div><b>17.5×</b><small>Oberth gain from the black hole</small></div>
@@ -357,7 +337,7 @@ footer{font-size:13px;color:var(--soft);padding:0 0 40px}
             <button class="fig" data-src="img/calculator/04.jpg" data-cap="Final speed and travel time"><img src="img/calculator/04-t.jpg" alt="" loading="lazy"></button>
           </div>
           <h3>Spacecraft Design Calculator</h3>
-          <div class="meta"><span class="tag">Physics tool</span><span class="tag line">Open source</span><time>Apr 2026</time></div>
+          <div class="meta"><span class="tag">Physics tool</span><time>Apr 2026</time></div>
           <div class="stack"><span>JavaScript</span><span>HTML/CSS</span></div>
           <p>The companion to the Gaia BH1 mission: what the probe would have to be. Pick the engine (ion, chemical or nuclear thermal), move the mass budget sliders (reactor, shielding, radiators, propellant), and it works out Δv from the Tsiolkovsky equation, the gain from each Oberth burn, the fuel for course corrections, and the final speed as a share of the speed of light.</p>
           <div class="links"><a href="https://fragmer2.github.io/spacecraft_design_calculator/" target="_blank" rel="noopener">Open the calculator</a><a href="https://github.com/Fragmer2/spacecraft_design_calculator" target="_blank" rel="noopener">GitHub</a></div>
@@ -365,10 +345,10 @@ footer{font-size:13px;color:var(--soft);padding:0 0 40px}
 
         <!-- CampusGo Books -->
         <article class="item" data-kind="apps">
-          <h3>CampusGo Books: an accounting app you can talk to</h3>
+          <h3>CampusGo Books</h3>
           <div class="meta"><span class="tag">Desktop app</span><time>Oct 2026</time></div>
           <div class="stack"><span>Tauri 2</span><span>React</span><span>TypeScript</span><span>Fastify</span><span>SQLite</span><span>GitHub Actions</span></div>
-          <p>The company's books. You write like you talk ("bought a printer, a tablet and an adapter, 116.54"), the assistant drafts the entry and asks about anything missing, and a person posts it. The manual side has the full ledger with debit and credit, P&amp;L by month, estimated tax by IRS period, and exports to CSV, XLSX and PDF. Keys live only on the server, so a lost laptop leaks nothing. The Windows installer is built by GitHub Actions on every change.</p>
+          <p>I built a desktop app to keep CampusGo’s books. I can describe an expense in plain English, review the suggested journal entry, and post it to the ledger. The app also exports reports and uses GitHub Actions to build the Windows installer.</p>
           <div class="links"><span>Internal tool, source is private</span></div>
         </article>
 
@@ -383,8 +363,8 @@ footer{font-size:13px;color:var(--soft);padding:0 0 40px}
           <h3>SnackShack: ordering for my high school's café</h3>
           <div class="meta"><span class="tag">Web app</span><span class="tag line">Open source</span><time>2025 – Jan 2026</time></div>
           <div class="stack"><span>JavaScript</span><span>Node.js</span><span>MySQL</span><span>HTML/CSS</span></div>
-          <p>A full ordering system for the café at Western Christian High School, used by students every day. Menu and cart, delivery to the classroom or pickup, card, cash and a bonus points system, coupons, order history, support tickets, and an admin panel for the staff. I stopped supporting it on January 1, 2026.</p>
-          <div class="links"><a href="https://wc-snackshack.net" target="_blank" rel="noopener">wc-snackshack.net</a><a href="https://github.com/Fragmer2/SnackShack" target="_blank" rel="noopener">GitHub</a></div>
+          <p>I built an ordering site for Western Christian High School’s café. Students could choose pickup or classroom delivery, and staff had a dashboard for menus and orders. I stopped maintaining it in January 2026.</p>
+          <div class="links"><a href="https://github.com/Fragmer2/SnackShack" target="_blank" rel="noopener">GitHub</a></div>
         </article>
 
         <!-- Plugins -->
@@ -397,9 +377,9 @@ footer{font-size:13px;color:var(--soft);padding:0 0 40px}
             <button class="fig" data-src="img/plugins/06.jpg" data-cap="Config Hub: editing plugin configs in the browser"><img src="img/plugins/06-t.jpg" alt="" loading="lazy"></button>
           </div>
           <h3>Minecraft server plugins</h3>
-          <div class="meta"><span class="tag">Plugins</span><span class="tag line">Open source</span><time>2023 – now</time></div>
+          <div class="meta"><span class="tag">Plugins</span><time>2023 – now</time></div>
           <div class="stack"><span>Java</span><span>Paper / Spigot / Folia</span><span>Vault</span></div>
-          <p>Where I started. I've been working on Chest Spawn since 2023; it and the others are published on Modrinth and run on other people's servers, from version 1.18 up to 26.1.</p>
+          <p>I started writing Java plugins for my own Minecraft server. I now publish them on Modrinth for other server admins, with tools for loot events, player economies, and managing configuration files.</p>
           <table>
             <thead><tr><th>Plugin</th><th>What it does</th><th>Versions</th><th>Downloads</th></tr></thead>
             <tbody>
@@ -411,6 +391,7 @@ footer{font-size:13px;color:var(--soft);padding:0 0 40px}
               <tr><td><a href="https://modrinth.com/plugin/uch-universal-config-hub" target="_blank" rel="noopener">Config Hub</a></td><td>A web dashboard to edit every plugin's config, with validation and backups</td><td>1.21 – 26.1</td><td data-slug="uch-universal-config-hub">77</td></tr>
             </tbody>
           </table>
+          <p><strong id="dl-total">6,591</strong> combined downloads for the six plugins above.</p>
           <div class="links"><a href="https://modrinth.com/user/bogdan6736" target="_blank" rel="noopener">All plugins on Modrinth</a><a href="https://fragmer2.github.io/SMPtutorialSemples/" target="_blank" rel="noopener">Config and command snippets</a></div>
         </article>
 
@@ -439,7 +420,7 @@ footer{font-size:13px;color:var(--soft);padding:0 0 40px}
             <button class="fig" data-src="img/codelab/02.jpg" data-cap="A lesson on HTML document structure"><img src="img/codelab/02-t.jpg" alt="" loading="lazy"></button>
           </div>
           <h3>CodeLab: HTML and CSS lessons for beginners</h3>
-          <div class="meta"><span class="tag">School project</span><span class="tag line">Open source</span><time>May 2026</time></div>
+          <div class="meta"><span class="tag">School project</span><time>May 2026</time></div>
           <div class="stack"><span>JavaScript</span><span>HTML/CSS</span><span>GitHub Pages</span></div>
           <p>A blog-style learning site with short HTML and CSS lessons and progress tracking.</p>
           <div class="links"><a href="https://fragmer2.github.io/CollageCompositionBlogSite/" target="_blank" rel="noopener">Live site</a><a href="https://github.com/Fragmer2/CollageCompositionBlogSite" target="_blank" rel="noopener">GitHub</a></div>
@@ -454,7 +435,7 @@ footer{font-size:13px;color:var(--soft);padding:0 0 40px}
         <div class="card-b">
           <div class="aff"><div class="aff-dot">DU</div><div><time>Fall 2026 – present</time><h4>Dordt University</h4><p>Computer Science, class of 2030 · Sioux Center, Iowa</p></div></div>
           <div class="aff"><div class="aff-dot">CG</div><div><time>Sep 2026 – present</time><h4>CampusGo LLC</h4><p>Founder · website, mobile app, accounting app</p></div></div>
-          <div class="aff"><div class="aff-dot">VB</div><div><time>Oct 2026 – present</time><h4>Volleyball AI Studio</h4><p>Student project for the Dordt volleyball team</p></div></div>
+          <div class="aff"><div class="aff-dot">VB</div><div><time>Oct 2026 – present</time><h4>Dordt volleyball</h4><p>Volleyball team manager · Built DordtDash for match stats and video review</p></div></div>
           <div class="aff"><div class="aff-dot">WC</div><div><time>Graduated May 2026</time><h4>Western Christian High School</h4><p>Hull, Iowa · SnackShack, the Gaia BH1 physics project</p></div></div>
           <div class="aff"><div class="aff-dot">MC</div><div><time>2023 – present</time><h4>Minecraft plugins</h4><p>Six plugins on Modrinth, the first published in May 2025</p></div></div>
         </div>
@@ -487,12 +468,11 @@ footer{font-size:13px;color:var(--soft);padding:0 0 40px}
     </div>
 
     <div class="card">
-      <div class="card-h">Live right now</div>
+      <div class="card-h">Demos and project links</div>
       <div class="card-b">
         <ul class="plain">
-          <li><a href="https://campusgo.us" target="_blank" rel="noopener">campusgo.us</a> <span>· food delivery</span></li>
-          <li><a href="https://dordtdash.us/project" target="_blank" rel="noopener">dordtdash.us/project</a> <span>· volleyball studio</span></li>
-          <li><a href="https://wc-snackshack.net" target="_blank" rel="noopener">wc-snackshack.net</a> <span>· school café</span></li>
+          <li><a href="https://campusgo.us" target="_blank" rel="noopener">campusgo.us</a> <span>· delivery site (orders paused)</span></li>
+          <li><a href="https://dordtdash.us/project" target="_blank" rel="noopener">dordtdash.us/project</a> <span>· volleyball video demos</span></li>
           <li><a href="https://fragmer2.github.io/TreveltoBlackHole-Model/" target="_blank" rel="noopener">Gaia BH1 simulator</a> <span>· physics</span></li>
         </ul>
       </div>
@@ -502,9 +482,9 @@ footer{font-size:13px;color:var(--soft);padding:0 0 40px}
       <div class="card-h">Off the keyboard</div>
       <div class="card-b">
         <ul class="plain">
-          <li>Running</li>
-          <li>Volleyball</li>
-          <li>Building PCs</li>
+          <li><a href="https://www.iatrackcoaches.org/wp-content/uploads/2025/10/Cherokee-10-07-25.pdf#page=7">High school cross-country results</a></li>
+          <li>Distance running and cycling</li>
+          <li>Worship guitar</li>
         </ul>
       </div>
     </div>
@@ -513,35 +493,39 @@ footer{font-size:13px;color:var(--soft);padding:0 0 40px}
 
 <footer class="wrap">© 2026 Bohdan Stepantsov · updated December 2026</footer>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Screenshot">
+<dialog class="lb" id="lb" aria-label="Screenshot">
   <button class="x" id="lb-x" aria-label="Close">×</button>
   <button class="pv" id="lb-pv" aria-label="Previous">‹</button>
   <img id="lb-img" alt="">
   <p id="lb-cap"></p>
   <button class="nx" id="lb-nx" aria-label="Next">›</button>
-</div>
+</dialog>
 
 <script>
-// Show at most 5 figures per project; the 5th says how many more there are.
+// Mark the last visible thumbnail at each screen size.
 document.querySelectorAll('.figs').forEach(row => {
-  const figs = row.querySelectorAll('.fig');
-  if (figs.length > 5) {
-    figs.forEach((f, i) => { if (i > 4) f.style.display = 'none'; });
+  const figures = [...row.querySelectorAll('.fig')];
+  figures.forEach((figure, index) => {
+    figure.setAttribute('aria-label', 'View screenshot: ' + figure.dataset.cap);
+    if (index > 4) figure.hidden = true;
+  });
+  [[2, 'mobile-more'], [4, 'desktop-more']].forEach(([last, className]) => {
+    if (figures.length <= last + 1) return;
     const more = document.createElement('span');
-    more.className = 'more';
-    more.textContent = '+' + (figs.length - 4);
-    figs[4].appendChild(more);
-  }
+    more.className = 'more ' + className;
+    more.setAttribute('aria-hidden', 'true');
+    more.textContent = '+' + (figures.length - last - 1);
+    figures[last].appendChild(more);
+  });
 });
 
 // Lightbox
 const lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img'), lbCap = document.getElementById('lb-cap');
-let set = [], at = 0;
+let set = [], at = 0, opener;
 function show() {
   const f = set[at];
   lbImg.src = f.dataset.src;
   lbImg.alt = f.dataset.cap || '';
-  lbCap.innerHTML = '';
   lbCap.textContent = f.dataset.cap || '';
   if (set.length > 1) {
     const n = document.createElement('small');
@@ -551,14 +535,21 @@ function show() {
   document.getElementById('lb-pv').hidden = document.getElementById('lb-nx').hidden = set.length < 2;
 }
 function step(d) { at = (at + d + set.length) % set.length; show(); }
-function close() { lb.classList.remove('open'); document.body.style.overflow = ''; }
+function close() {
+  lb.close();
+}
+lb.addEventListener('close', () => {
+  document.body.style.overflow = '';
+  opener?.focus();
+});
 document.addEventListener('click', e => {
   const f = e.target.closest('.fig');
   if (!f) return;
   set = [...f.parentElement.querySelectorAll('.fig')];
   at = set.indexOf(f);
   show();
-  lb.classList.add('open');
+  opener = f;
+  lb.showModal();
   document.body.style.overflow = 'hidden';
 });
 document.getElementById('lb-x').onclick = close;
@@ -566,8 +557,7 @@ document.getElementById('lb-pv').onclick = () => step(-1);
 document.getElementById('lb-nx').onclick = () => step(1);
 lb.addEventListener('click', e => { if (e.target === lb) close(); });
 document.addEventListener('keydown', e => {
-  if (!lb.classList.contains('open')) return;
-  if (e.key === 'Escape') close();
+  if (!lb.open) return;
   if (e.key === 'ArrowRight') step(1);
   if (e.key === 'ArrowLeft') step(-1);
 });
@@ -578,7 +568,10 @@ document.getElementById('proj-count').textContent = document.getElementById('pro
 document.getElementById('filters').addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!b) return;
-  document.querySelectorAll('#filters button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('#filters button').forEach(button => {
+    button.classList.toggle('on', button === b);
+    button.setAttribute('aria-pressed', String(button === b));
+  });
   items.forEach(it => { it.hidden = b.dataset.f !== 'all' && !it.dataset.kind.split(' ').includes(b.dataset.f); });
 });
 
@@ -595,13 +588,14 @@ const io = new IntersectionObserver(es => {
 fetch('https://api.modrinth.com/v2/user/bogdan6736/projects')
   .then(r => r.ok ? r.json() : Promise.reject())
   .then(list => {
-    let total = 0;
     list.forEach(p => {
-      total += p.downloads;
-      const cell = document.querySelector('td[data-slug="' + p.slug + '"]');
-      if (cell) cell.textContent = p.downloads.toLocaleString('en-US');
+      const cell = [...document.querySelectorAll('td[data-slug]')]
+        .find(cell => cell.dataset.slug === p.slug);
+      if (cell && Number.isFinite(p.downloads)) cell.textContent = p.downloads.toLocaleString('en-US');
     });
-    if (total) document.getElementById('dl-total').textContent = total.toLocaleString('en-US');
+    const total = [...document.querySelectorAll('td[data-slug]')]
+      .reduce((sum, cell) => sum + Number(cell.textContent.replaceAll(',', '')), 0);
+    document.getElementById('dl-total').textContent = total.toLocaleString('en-US');
   })
   .catch(() => {});
 </script>
