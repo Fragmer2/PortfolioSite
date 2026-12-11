@@ -1,1081 +1,609 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bohdan | Full-Stack Developer & Minecraft Creator</title>
-
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
-
-    <!-- Font Awesome 6 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --bg: #0e0a14;
-            --surface: #1a1422;
-            --accent: #bb86fc;
-            --accent-glow: rgba(187, 134, 252, 0.3);
-            --text: #e0dde8;
-            --text-secondary: #a099b3;
-            --warning: #cf6679;
-            --border: rgba(255, 255, 255, 0.06);
-            --font-mono: 'JetBrains Mono', monospace;
-            --font-sans: 'Inter', sans-serif;
-            --transition: 0.3s ease;
-        }
-
-        html {
-            /* убрали scroll-behavior, будет кастомный */
-        }
-
-        body {
-            font-family: var(--font-sans);
-            background-color: var(--bg);
-            color: var(--text);
-            line-height: 1.7;
-            overflow-x: hidden;
-            position: relative;
-        }
-
-        #particles-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            opacity: 0.55;
-            pointer-events: none;
-        }
-
-        /* ===== NAVIGATION ===== */
-        .navbar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 1000;
-            padding: 1rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: rgba(14, 10, 20, 0.75);
-            backdrop-filter: blur(14px);
-            border-bottom: 1px solid var(--border);
-            transition: var(--transition);
-        }
-
-        .navbar .logo {
-            font-family: var(--font-mono);
-            font-weight: 700;
-            font-size: 1.5rem;
-            color: var(--accent);
-            text-decoration: none;
-            letter-spacing: 1px;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            align-items: center;
-        }
-
-        .nav-links a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 0.9rem;
-            font-family: var(--font-mono);
-            transition: color var(--transition);
-        }
-
-        .nav-links a:hover {
-            color: var(--accent);
-        }
-
-        .nav-social {
-            display: flex;
-            gap: 1rem;
-            margin-left: 2rem;
-        }
-
-        .nav-social a {
-            color: var(--text-secondary);
-            font-size: 1.1rem;
-            transition: color var(--transition), transform var(--transition);
-        }
-
-        .nav-social a:hover {
-            color: var(--accent);
-            transform: translateY(-2px);
-        }
-
-        /* По умолчанию соцсети в меню скрыты, показываем отдельный десктопный блок */
-        .nav-links .nav-social {
-            display: none;
-        }
-
-        .desktop-social {
-            display: flex;
-            gap: 1rem;
-            margin-left: 2rem;
-        }
-
-        .burger {
-            display: none;
-            flex-direction: column;
-            gap: 5px;
-            cursor: pointer;
-        }
-
-        .burger span {
-            width: 24px;
-            height: 2px;
-            background: var(--accent);
-            transition: var(--transition);
-        }
-
-        /* ===== SECTIONS ===== */
-        section {
-            padding: 6rem 2rem;
-            max-width: 1100px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 2;
-        }
-
-        /* ===== HERO ===== */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding-top: 5rem;
-        }
-
-        .hero-greeting {
-            font-family: var(--font-mono);
-            color: var(--accent);
-            font-size: 1.1rem;
-            margin-bottom: 0.5rem;
-            font-weight: 500;
-        }
-
-        .hero-title {
-            font-family: var(--font-mono);
-            font-size: clamp(2.5rem, 6vw, 4rem);
-            font-weight: 700;
-            line-height: 1.2;
-            margin-bottom: 1rem;
-            color: #fff;
-            min-height: 1.2em;
-            display: flex;
-            align-items: center;
-        }
-
-        .hero-subtitle {
-            font-size: 1.2rem;
-            color: var(--text-secondary);
-            max-width: 600px;
-            margin-bottom: 2rem;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 1.5rem;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            padding: 0.8rem 2rem;
-            border-radius: 6px;
-            font-family: var(--font-mono);
-            font-weight: 600;
-            text-decoration: none;
-            letter-spacing: 0.5px;
-            transition: all var(--transition);
-            border: 2px solid transparent;
-            cursor: pointer;
-            font-size: 0.95rem;
-        }
-
-        .btn-primary {
-            background-color: var(--accent);
-            color: #0e0a14;
-            border-color: var(--accent);
-        }
-
-        .btn-primary:hover {
-            background-color: transparent;
-            color: var(--accent);
-            box-shadow: 0 0 18px var(--accent-glow);
-        }
-
-        .btn-outline {
-            border-color: var(--accent);
-            color: var(--accent);
-            background: transparent;
-        }
-
-        .btn-outline:hover {
-            background-color: var(--accent);
-            color: #0e0a14;
-        }
-
-        .terminal-prompt {
-            margin-top: 3rem;
-            font-family: var(--font-mono);
-            color: var(--text-secondary);
-        }
-
-        .terminal-input-line {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            margin-top: 0.5rem;
-        }
-
-        #terminal-input {
-            background: rgba(255,255,255,0.03);
-            border: 1px solid var(--border);
-            color: var(--text);
-            font-family: var(--font-mono);
-            font-size: 0.9rem;
-            padding: 0.4rem 0.8rem;
-            border-radius: 4px;
-            outline: none;
-            width: 220px;
-            transition: border-color var(--transition);
-        }
-
-        #terminal-input:focus {
-            border-color: var(--accent);
-        }
-
-        #terminal-output {
-            color: var(--warning);
-            margin-top: 0.5rem;
-            font-family: var(--font-mono);
-            min-height: 1.2em;
-            opacity: 0.9;
-        }
-
-        /* ===== ABOUT ===== */
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 2fr;
-            gap: 4rem;
-            align-items: center;
-        }
-
-        .about-avatar {
-            width: 200px;
-            height: 200px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #bb86fc, #d0a9ff);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: var(--font-mono);
-            font-size: 4rem;
-            font-weight: 700;
-            color: #0e0a14;
-            border: 3px solid var(--accent);
-            box-shadow: 0 0 30px var(--accent-glow);
-            margin: 0 auto;
-            object-fit: cover;
-        }
-
-        .about-content h2 {
-            font-family: var(--font-mono);
-            font-size: 2rem;
-            color: var(--accent);
-            margin-bottom: 1rem;
-            font-weight: 600;
-        }
-
-        .about-content p {
-            margin-bottom: 1rem;
-            color: var(--text-secondary);
-            font-size: 1.05rem;
-        }
-
-        .about-stats {
-            display: flex;
-            gap: 2.5rem;
-            margin-top: 2rem;
-        }
-
-        .stat-item {
-            text-align: center;
-        }
-
-        .stat-number {
-            font-family: var(--font-mono);
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--accent);
-            display: block;
-        }
-
-        .stat-label {
-            font-size: 0.8rem;
-            color: var(--text-secondary);
-            font-family: var(--font-mono);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        /* ===== PROJECTS ===== */
-        .section-title {
-            font-family: var(--font-mono);
-            font-size: 2rem;
-            color: var(--accent);
-            margin-bottom: 2.5rem;
-            font-weight: 600;
-        }
-
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 2rem;
-        }
-
-        .project-card {
-            background: var(--surface);
-            border-left: 3px solid var(--accent);
-            padding: 2rem;
-            border-radius: 8px;
-            transition: transform var(--transition), box-shadow var(--transition);
-            position: relative;
-        }
-
-        .project-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 12px 24px rgba(187, 134, 252, 0.15);
-        }
-
-        .project-icon {
-            font-size: 1.8rem;
-            color: var(--accent);
-            margin-bottom: 1rem;
-            display: block;
-        }
-
-        .project-card h3 {
-            font-family: var(--font-mono);
-            font-size: 1.3rem;
-            margin-bottom: 0.4rem;
-            color: #fff;
-        }
-
-        .project-card p {
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .tech-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-bottom: 0.8rem;
-        }
-
-        .tag {
-            background: rgba(187, 134, 252, 0.12);
-            color: var(--accent);
-            padding: 0.2rem 0.7rem;
-            border-radius: 4px;
-            font-family: var(--font-mono);
-            font-size: 0.75rem;
-            border: 1px solid rgba(187, 134, 252, 0.25);
-        }
-
-        .project-link {
-            display: inline-block;
-            margin-top: 0.8rem;
-            color: var(--text-secondary);
-            font-family: var(--font-mono);
-            font-size: 0.85rem;
-            text-decoration: none;
-            transition: color var(--transition);
-            border-bottom: 1px dashed transparent;
-        }
-
-        .project-link:hover {
-            color: var(--accent);
-            border-bottom-color: var(--accent);
-        }
-
-        /* Галерея миниатюр */
-        .project-thumbs {
-            display: flex;
-            gap: 0.5rem;
-            margin-top: 1.2rem;
-            flex-wrap: wrap;
-        }
-
-        .project-thumb {
-            width: 80px;
-            height: 60px;
-            object-fit: cover;
-            border-radius: 4px;
-            cursor: pointer;
-            border: 1px solid var(--border);
-            transition: transform 0.2s ease, border-color 0.2s ease;
-            filter: brightness(0.9);
-        }
-
-        .project-thumb:hover {
-            transform: scale(1.08);
-            border-color: var(--accent);
-            filter: brightness(1.1);
-        }
-
-        /* ===== LIGHTBOX ===== */
-        .lightbox {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.85);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 2000;
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 0.3s ease, visibility 0.3s ease;
-        }
-
-        .lightbox.active {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        .lightbox-content {
-            position: relative;
-            max-width: 90vw;
-            max-height: 85vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .lightbox-image {
-            max-width: 90vw;
-            max-height: 85vh;
-            object-fit: contain;
-            border-radius: 8px;
-            box-shadow: 0 0 40px rgba(187, 134, 252, 0.25);
-            transform: scale(0.95);
-            transition: transform 0.3s ease;
-        }
-
-        .lightbox.active .lightbox-image {
-            transform: scale(1);
-        }
-
-        .lightbox-close {
-            position: absolute;
-            top: -40px;
-            right: 0;
-            background: none;
-            border: none;
-            color: #fff;
-            font-size: 2rem;
-            cursor: pointer;
-            transition: color 0.2s ease;
-        }
-
-        .lightbox-close:hover {
-            color: var(--accent);
-        }
-
-        .lightbox-arrow {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background: rgba(255,255,255,0.08);
-            border: none;
-            color: #fff;
-            font-size: 2.5rem;
-            padding: 0.5rem 1rem;
-            cursor: pointer;
-            border-radius: 6px;
-            transition: background 0.2s ease;
-            backdrop-filter: blur(4px);
-        }
-
-        .lightbox-arrow:hover {
-            background: rgba(187, 134, 252, 0.35);
-        }
-
-        .lightbox-arrow.prev {
-            left: -60px;
-        }
-
-        .lightbox-arrow.next {
-            right: -60px;
-        }
-
-        /* ===== FOOTER ===== */
-        .footer {
-            text-align: center;
-            padding: 3rem 2rem;
-            border-top: 1px solid var(--border);
-            font-family: var(--font-mono);
-            color: var(--text-secondary);
-            font-size: 0.85rem;
-        }
-
-        .footer .social-links {
-            margin: 1rem 0 0.5rem;
-            display: flex;
-            justify-content: center;
-            gap: 1.5rem;
-        }
-
-        .footer .social-links a {
-            color: var(--text-secondary);
-            font-size: 1.3rem;
-            transition: color var(--transition), transform var(--transition);
-        }
-
-        .footer .social-links a:hover {
-            color: var(--accent);
-            transform: translateY(-2px);
-        }
-
-        /* ===== CURSOR ===== */
-        .cursor {
-            display: inline-block;
-            width: 3px;
-            background: var(--accent);
-            animation: blink 1s infinite;
-            margin-left: 3px;
-            height: 1.2em;
-        }
-
-        @keyframes blink {
-            0%, 45% { opacity: 1; }
-            50%, 100% { opacity: 0; }
-        }
-
-        /* ===== SCROLLBAR ===== */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: var(--bg);
-        }
-        ::-webkit-scrollbar-thumb {
-            background: var(--accent);
-            border-radius: 4px;
-        }
-
-        /* ===== RESPONSIVE ===== */
-        @media (max-width: 768px) {
-            .about-grid {
-                grid-template-columns: 1fr;
-                text-align: center;
-            }
-            .about-avatar {
-                width: 140px;
-                height: 140px;
-                font-size: 3rem;
-            }
-            .nav-links {
-                display: none;
-                flex-direction: column;
-                position: absolute;
-                top: 70px;
-                left: 0;
-                width: 100%;
-                background: rgba(14, 10, 20, 0.95);
-                backdrop-filter: blur(20px);
-                padding: 2rem;
-                gap: 1.5rem;
-                border-bottom: 1px solid var(--border);
-            }
-            .nav-links.active {
-                display: flex;
-            }
-            .burger {
-                display: flex;
-            }
-            .desktop-social {
-                display: none;
-            }
-            .nav-links .nav-social {
-                display: flex;
-                gap: 1rem;
-                justify-content: center;
-                margin: 0;
-            }
-            .lightbox-arrow.prev {
-                left: -10px;
-            }
-            .lightbox-arrow.next {
-                right: -10px;
-            }
-            .project-thumb {
-                width: 60px;
-                height: 45px;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bohdan Stepantsov</title>
+<meta name="description" content="Bohdan Stepantsov: Computer Science student at Dordt University and founder of CampusGo. Web and mobile apps, a volleyball video studio, physics simulations and Minecraft plugins.">
+<meta property="og:title" content="Bohdan Stepantsov">
+<meta property="og:description" content="CS student at Dordt University, founder of CampusGo. Projects, screenshots and links.">
+<meta property="og:image" content="img/volleyball/01.jpg">
+<link rel="icon" href="img/avatar.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#efefed; --card:#fff; --line:#dcdcd8; --line-soft:#ebebe8;
+  --ink:#141414; --text:#2b2b2b; --muted:#6b6b6b; --soft:#9a9a96;
+  --link:#1a5fb4; --teal:#0b7268; --teal-bg:#c9ebe6; --bar:#11a594;
+  --hover:#3d8bfd;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:64px}
+body{font-family:"Source Sans 3",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+img{display:block;max-width:100%}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+
+/* header */
+.topbar{height:8px;background:var(--bar)}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+.crumbs{font-size:14px;color:var(--ink);padding:18px 0 0}
+.crumbs a,.crumbs span{white-space:nowrap}
+.crumbs i{font-style:normal;color:var(--soft);margin:0 2px}
+.profile{display:flex;align-items:center;gap:20px;padding:34px 0 22px}
+.avatar{width:96px;height:96px;border-radius:50%;image-rendering:pixelated;flex:none;border:1px solid var(--line)}
+.who h1{font-size:26px;font-weight:400;color:var(--ink);line-height:1.2}
+.who p{color:var(--muted);font-size:15px;margin-top:6px}
+.contact-btn{margin-left:auto;align-self:flex-start;border:1px solid var(--link);color:var(--link);padding:9px 26px;font-size:15px;border-radius:2px;background:#fff}
+.contact-btn:hover{background:#f3f7fd;text-decoration:none}
+.tabs{display:flex;gap:34px;font-size:15px}
+.tabs a{color:var(--ink);padding:10px 2px 12px;border-bottom:3px solid transparent;display:flex;align-items:center;gap:6px}
+.tabs a:hover{text-decoration:none;border-bottom-color:var(--line)}
+.tabs a.on{border-bottom-color:var(--link)}
+.count{font-size:12px;color:var(--link);border:1px solid var(--link);border-radius:10px;padding:0 6px;line-height:17px}
+.sticky{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line)}
+
+/* layout */
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:20px;padding:22px 0 60px}
+.sec-h{display:flex;align-items:center;gap:16px;font-size:23px;font-weight:300;color:#555;margin:0 0 18px}
+.sec-h::after{content:"";flex:1;height:1px;background:#cfcfcb}
+.card{background:var(--card);border:1px solid var(--line);box-shadow:0 1px 2px rgba(0,0,0,.04);margin-bottom:20px}
+.card-h{padding:18px 30px;border-bottom:1px solid var(--line-soft);font-size:17px;font-weight:300;color:#555;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.card-b{padding:24px 30px}
+section+section{margin-top:12px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);padding:28px 30px}
+.stats b{display:block;font-size:24px;font-weight:400;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.1}
+.stats span{font-size:15px;color:var(--ink)}
+.stats small{display:block;font-size:12px;color:var(--soft)}
+
+/* intro */
+.intro p{margin-bottom:12px;color:var(--ink)}
+.label{font-weight:600;font-size:15px;color:var(--ink);margin:18px 0 6px;letter-spacing:.01em}
+.chips{display:flex;flex-wrap:wrap;gap:8px 10px}
+.chip{border:1px solid #b9b9b5;border-radius:14px;padding:1px 9px;font-size:14px;color:#555;background:#fff}
+
+/* affiliations */
+.aff{display:flex;gap:16px;padding:16px 0;border-top:1px solid var(--line-soft)}
+.aff:first-child{border-top:0;padding-top:0}
+.aff:last-child{padding-bottom:0}
+.aff-dot{width:36px;height:36px;border-radius:50%;background:#e4f3f1;color:var(--teal);font-weight:600;font-size:13px;display:grid;place-items:center;flex:none}
+.aff time{font-size:14px;color:var(--link)}
+.aff h4{font-size:16px;font-weight:600;color:var(--ink)}
+.aff p{font-size:14px;color:var(--muted)}
+
+/* projects */
+.filters{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.filters button{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;color:#555;padding:2px 11px;border-radius:14px;cursor:pointer}
+.filters button:hover{border-color:#aaa}
+.filters button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.item{padding:26px 30px;border-top:1px solid var(--line-soft)}
+.item:first-of-type{border-top:0}
+.item[hidden]{display:none}
+.figs{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:16px}
+.fig{position:relative;aspect-ratio:14/11;border:1px solid var(--line);overflow:hidden;cursor:zoom-in;background:#f4f4f2;padding:0}
+.fig img{width:100%;height:100%;object-fit:cover}
+.fig::after{content:"";position:absolute;inset:0;background:var(--hover) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' fill='none' stroke='white' stroke-width='2.4' viewBox='0 0 24 24'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='m15.5 15.5 6 6'/%3E%3C/svg%3E") center/26px no-repeat;opacity:0;transition:opacity .12s}
+.fig:hover::after,.fig:focus-visible::after{opacity:.88}
+.fig .more{position:absolute;inset:0;background:rgba(20,20,20,.55);color:#fff;font-size:20px;display:grid;place-items:center;z-index:1}
+.item h3{font-size:19px;font-weight:600;color:var(--ink);line-height:1.3}
+.meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0}
+.tag{background:var(--teal-bg);color:var(--teal);font-size:14px;padding:2px 9px}
+.tag.line{background:#fff;border:1px solid var(--teal);padding:1px 8px}
+.meta time{color:var(--muted);font-size:14px;margin-left:4px}
+.stack{font-size:15px;color:var(--ink);margin-bottom:8px}
+.stack span+span::before{content:" · ";color:var(--soft)}
+.item p{color:var(--text);margin-bottom:8px}
+.item ul{margin:4px 0 10px 18px;color:var(--text)}
+.item li{margin:3px 0}
+details{margin:6px 0 4px}
+summary{cursor:pointer;color:var(--link);font-size:15px;list-style:none;display:inline-block}
+summary::-webkit-details-marker{display:none}
+summary::after{content:" ▾";font-size:12px}
+details[open] summary::after{content:" ▴"}
+details>div{margin-top:10px;padding-left:14px;border-left:2px solid var(--line)}
+details h5{font-size:15px;color:var(--ink);margin:12px 0 2px}
+.links{font-size:15px;margin-top:6px}
+.links a+a::before,.links a+span::before,.links span+a::before{content:"·";color:var(--soft);margin:0 8px;display:inline-block}
+.links span{color:var(--soft)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line-soft);margin:12px 0}
+.facts div{padding:10px 12px;border-left:1px solid var(--line-soft)}
+.facts div:first-child{border-left:0}
+.facts b{display:block;font-size:18px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.facts small{font-size:13px;color:var(--muted);line-height:1.3;display:block}
+.credit{font-size:13px;color:var(--soft);margin-top:-8px;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}
+th{text-align:left;font-weight:600;color:var(--muted);font-size:13px;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:8px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td a{font-weight:600}
+td:nth-child(3){white-space:nowrap;color:var(--muted)}
+td small{display:block;color:var(--muted);font-size:13px}
+
+/* sidebar */
+aside .card-b{padding:20px 30px}
+.inst{display:flex;gap:14px;align-items:flex-start}
+.inst h4{font-size:18px;font-weight:600;color:var(--ink)}
+.inst p{font-size:15px;color:var(--muted)}
+.inst .logo{margin-left:auto;width:58px;height:58px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-weight:700;color:var(--teal);font-size:17px;flex:none;letter-spacing:.02em}
+.kv{margin-top:12px}
+.kv dt{font-size:13px;font-weight:600;color:var(--ink)}
+.kv dd{font-size:15px;color:var(--ink);margin-bottom:6px}
+.sub{border-top:1px solid var(--line-soft);padding:16px 30px;font-weight:600;font-size:15px;color:var(--ink)}
+.person{display:flex;align-items:center;gap:12px;padding:8px 0}
+.person .ic{width:40px;height:40px;border-radius:50%;background:#f0f0ee;display:grid;place-items:center;flex:none}
+.person .ic svg{width:20px;height:20px;fill:#444}
+.person b{display:block;font-size:15px;color:var(--ink)}
+.person b a{color:var(--ink)}
+.person small{font-size:14px;color:var(--muted)}
+.plain{font-size:15px;color:var(--ink)}
+.plain li{list-style:none;padding:5px 0;border-top:1px solid var(--line-soft)}
+.plain li:first-child{border-top:0}
+.plain span{color:var(--muted)}
+
+footer{font-size:13px;color:var(--soft);padding:0 0 40px}
+
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(12,12,12,.92);display:none;z-index:100;flex-direction:column;align-items:center;justify-content:center;padding:40px 70px}
+.lb.open{display:flex}
+.lb img{max-width:100%;max-height:calc(100vh - 140px);object-fit:contain;background:#222}
+.lb p{color:#ddd;font-size:15px;margin-top:12px;text-align:center;max-width:760px}
+.lb p small{color:#999;margin-left:8px}
+.lb button{position:absolute;background:none;border:0;color:#fff;font:inherit;cursor:pointer;opacity:.8}
+.lb button:hover{opacity:1}
+.lb .x{top:14px;right:22px;font-size:34px;line-height:1}
+.lb .pv,.lb .nx{top:50%;transform:translateY(-50%);font-size:46px;padding:10px}
+.lb .pv{left:12px}.lb .nx{right:12px}
+
+@media (max-width:920px){
+  .cols{grid-template-columns:1fr}
+  .profile{flex-wrap:wrap}
+  .contact-btn{margin-left:0}
+}
+@media (max-width:600px){
+  .wrap{padding:0 12px}
+  .card-h,.card-b,.item,.stats,aside .card-b,.sub{padding-left:16px;padding-right:16px}
+  .figs{grid-template-columns:repeat(3,1fr)}
+  .figs .fig:nth-child(n+4){display:none}
+  .facts{grid-template-columns:repeat(2,1fr)}
+  .facts div:nth-child(3){border-left:0}
+  .facts div:nth-child(n+3){border-top:1px solid var(--line-soft)}
+  .tabs{gap:22px}
+  .avatar{width:72px;height:72px}
+  .lb{padding:50px 8px}
+  .stats b{font-size:20px}
+  td:nth-child(3),th:nth-child(3){display:none}
+}
+</style>
 </head>
 <body>
+<div class="topbar"></div>
 
-    <canvas id="particles-canvas"></canvas>
-
-    <!-- ===== НАВИГАЦИЯ ===== -->
-    <nav class="navbar">
-        <a href="#" class="logo">Bohdan</a>
-
-        <div class="nav-links" id="navLinks">
-            <a href="#about">About</a>
-            <a href="#projects">Projects</a>
-            <a href="#footer">Contact</a>
-            <div class="nav-social">
-                <a href="https://github.com/Fragmer2" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                <a href="https://discord.gg/3qm57rAB6v" target="_blank" aria-label="Discord"><i class="fab fa-discord"></i></a>
-                <a href="https://www.youtube.com/@Brae-r9e" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-            </div>
-        </div>
-
-        <div class="burger" id="burger">
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
-
-        <div class="desktop-social">
-            <a href="https://github.com/Fragmer2" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
-            <a href="https://discord.gg/3qm57rAB6v" target="_blank" aria-label="Discord"><i class="fab fa-discord"></i></a>
-            <a href="https://www.youtube.com/@Brae-r9e" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-        </div>
+<header>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="#">Home</a> <i>›</i> <span>Dordt University</span> <i>›</i> <span>Computer Science</span> <i>›</i> <span>Bohdan Stepantsov</span>
     </nav>
+    <div class="profile">
+      <img class="avatar" src="img/avatar.jpg" alt="The Minecraft moon, my avatar">
+      <div class="who">
+        <h1>Bohdan Stepantsov</h1>
+        <p>Computer Science student at Dordt University · Founder of CampusGo · Sioux Center, Iowa</p>
+      </div>
+      <a class="contact-btn" href="#contact">Contact</a>
+    </div>
+  </div>
+  <div class="sticky">
+    <div class="wrap tabs" id="tabs">
+      <a href="#about" class="on">About</a>
+      <a href="#projects">Projects <span class="count" id="proj-count">10</span></a>
+      <a href="#timeline">Timeline</a>
+    </div>
+  </div>
+</header>
 
- 
-    <!-- Canvas и навигация остаются такими же -->
-
-    <!-- ===== HERO ===== -->
-    <section class="hero" id="home">
-        <p class="hero-greeting">Hey, I'm</p>
-        <h1 class="hero-title" id="hero-title"></h1>
-        <p class="hero-subtitle">Full-Stack Developer & Minecraft Creator. 18 y.o. Ukrainian in Iowa. Building servers, web apps & plugins from scratch.</p>
-        <div class="hero-buttons">
-            <a href="#projects" class="btn btn-primary">View Projects</a>
-            <a href="#footer" class="btn btn-outline">Get in Touch</a>
-        </div>
-        <div class="terminal-prompt">
-            <span style="color: var(--text-secondary);">Try typing: <span style="color: var(--accent);">about, projects, plugins, help</span></span>
-            <div class="terminal-input-line">
-                <input type="text" id="terminal-input" placeholder="Type a command..." autocomplete="off">
-            </div>
-            <div id="terminal-output"></div>
-        </div>
-    </section>
-
-    <!-- ===== ABOUT ===== -->
+<main class="wrap cols">
+  <div>
+    <!-- ABOUT -->
     <section id="about">
-        <div class="about-grid">
-            <!-- Фото профиля: пока заглушка, замени на своё -->
-            <img class="about-avatar" src="SeniorPictureSquare.jpg" alt="Bohdan">
-            <div class="about-content">
-                <h2>About me</h2>
-                <p>I'm Bohdan, an 18-year-old Ukrainian living in Iowa. I love coding, sports, and building things with my hands. My faith in Jesus Christ is at the center of everything I do.</p>
-                <p>I'm a high school senior at Western Christian High School, graduating in May 2026. I plan to study Computer Science at Dordt University. For several years I've been creating everything from school café ordering systems to full Minecraft servers and public plugins.</p>
-                <div class="about-stats">
-                    <div class="stat-item"><span class="stat-number">3+</span><span class="stat-label">Years exp.</span></div>
-                    <div class="stat-item"><span class="stat-number">1</span><span class="stat-label">Server</span></div>
-                    <div class="stat-item"><span class="stat-number">100%</span><span class="stat-label">Self-made</span></div>
-                </div>
-            </div>
+      <h2 class="sec-h">About</h2>
+
+      <div class="card stats">
+        <div><b>10</b><span>Projects</span></div>
+        <div><b id="dl-total">6,591</b><span>Plugin downloads</span><small>Modrinth, all plugins</small></div>
+        <div><b>3</b><span>Sites in use</span><small>campusgo.us · dordtdash.us · wc-snackshack.net</small></div>
+      </div>
+
+      <div class="card intro">
+        <div class="card-h">Introduction</div>
+        <div class="card-b">
+          <p>I'm Bohdan. Ukrainian, living in Iowa, studying Computer Science at Dordt University (class of 2030). I've been programming for a few years: an ordering system for my high school's café, Minecraft plugins that server owners around the world download, and now CampusGo, a food delivery service for Sioux Center that I run as a company.</p>
+          <p>I like the part where something I built is actually being used by people who don't know or care what it's written in. My faith in Jesus Christ is at the center of everything I do. When I'm not coding I'm probably running, playing volleyball, or building a PC.</p>
+
+          <div class="label">Skills and tools</div>
+          <div class="chips">
+            <span class="chip">TypeScript</span><span class="chip">JavaScript</span><span class="chip">Java</span><span class="chip">Python</span>
+            <span class="chip">Next.js</span><span class="chip">React Native / Expo</span><span class="chip">Node.js</span><span class="chip">Tauri</span>
+            <span class="chip">PostgreSQL / Supabase</span><span class="chip">SQLite</span><span class="chip">MySQL</span><span class="chip">Stripe</span>
+            <span class="chip">Linux · nginx · pm2</span><span class="chip">ONNX Runtime · ffmpeg</span><span class="chip">Paper / Spigot API</span>
+          </div>
         </div>
+      </div>
     </section>
 
-    <!-- ===== PROJECTS ===== -->
+    <!-- PROJECTS -->
     <section id="projects">
-        <h2 class="section-title">Projects</h2>
-        <div class="projects-grid">
-
-            <!-- SnackShack (CoffeShop) -->
-            <div class="project-card">
-                <i class="fas fa-mug-hot project-icon"></i>
-                <h3>SnackShack</h3>
-                <p>Full e‑commerce ordering system for my school's café. Used daily by real students (support ended Jan 1, 2026).</p>
-                <div class="tech-tags">
-                    <span class="tag">JavaScript</span> <span class="tag">Node.js</span> <span class="tag">MySQL</span> <span class="tag">Stripe</span> <span class="tag">HTML/CSS</span>
-                </div>
-                <div class="project-thumbs">
-                    <img src="CoffeShop1.png" alt="SnackShack 1" class="project-thumb">
-                    <img src="CoffeShop2.png" alt="SnackShack 2" class="project-thumb">
-                    <img src="CoffeShop3.png" alt="SnackShack 3" class="project-thumb">
-                    <img src="CoffeShop4.png" alt="SnackShack 4" class="project-thumb">
-                </div>
-                <a href="https://wc-snackshack.net" target="_blank" class="project-link">wc-snackshack.net →</a>
-            </div>
-
-            <!-- BoDa Website -->
-            <div class="project-card">
-                <i class="fas fa-globe project-icon"></i>
-                <h3>BoDa Website</h3>
-                <p>Modern website for my Minecraft server with donation store, animations, and responsive design. Built entirely from scratch.</p>
-                <div class="tech-tags">
-                    <span class="tag">HTML5</span> <span class="tag">CSS3</span> <span class="tag">JavaScript</span> <span class="tag">Responsive</span>
-                </div>
-                <div class="project-thumbs">
-                    <img src="MineServerWebSite1.png" alt="BoDa site 1" class="project-thumb">
-                    <img src="MineServerWebSite2.png" alt="BoDa site 2" class="project-thumb">
-                    <img src="MineServerWebSite3.png" alt="BoDa site 3" class="project-thumb">
-                    <img src="MineServerWebSite4.png" alt="BoDa site 4" class="project-thumb">
-                </div>
-                <a href="https://boda-server.infy.uk" target="_blank" class="project-link">boda-server.infy.uk →</a>
-            </div>
-
-            <!-- BoDa Minecraft Server -->
-            <div class="project-card">
-                <i class="fas fa-cubes project-icon"></i>
-                <h3>BoDa Server</h3>
-                <p>Multiplayer Minecraft server with custom game modes, economy, and hand-written plugins. VPS hosting, web store, solo project.</p>
-                <div class="tech-tags">
-                    <span class="tag">Java</span> <span class="tag">Spigot/Paper</span> <span class="tag">MySQL</span> <span class="tag">Linux</span>
-                </div>
-                <div class="project-thumbs">
-                    <img src="MineServer1.png" alt="BoDa server 1" class="project-thumb">
-                    <img src="MineServer2.png" alt="BoDa server 2" class="project-thumb">
-                    <img src="MineServer3.png" alt="BoDa server 3" class="project-thumb">
-                </div>
-                <a href="#" class="project-link">Private project</a>
-            </div>
-
-            <!-- SpawnChestPlugin -->
-            <div class="project-card">
-                <i class="fas fa-box-open project-icon"></i>
-                <h3>SpawnChestPlugin</h3>
-                <p>Automatic treasure chest events, legendary items, visual loot editor, 10 languages. Supports Minecraft 1.18 – 26.1.</p>
-                <div class="tech-tags">
-                    <span class="tag">Java</span> <span class="tag">Paper API</span> <span class="tag">YAML</span>
-                </div>
-                <div class="project-thumbs">
-                    <img src="ChestSpawn1.png" alt="Chest plugin 1" class="project-thumb">
-                    <img src="ChestSpawn2.png" alt="Chest plugin 2" class="project-thumb">
-                    <img src="ChestSpawn3.png" alt="Chest plugin 3" class="project-thumb">
-                </div>
-                <a href="https://modrinth.com/plugin/chest-spawn" target="_blank" class="project-link">Modrinth →</a>
-            </div>
-
-            <!-- MobMoney -->
-            <div class="project-card">
-                <i class="fas fa-coins project-icon"></i>
-                <h3>MobMoney</h3>
-                <p>Kill mobs, earn money. Vault integration, PvP stealing, fully configurable. Lightweight economy plugin.</p>
-                <div class="tech-tags">
-                    <span class="tag">Java</span> <span class="tag">Bukkit/Spigot</span> <span class="tag">Vault</span>
-                </div>
-                <div class="project-thumbs">
-                    <img src="MobMoney1.png" alt="MobMoney 1" class="project-thumb">
-                    <img src="MobMoney2.png" alt="MobMoney 2" class="project-thumb">
-                </div>
-                <a href="https://modrinth.com/plugin/mobmoney" target="_blank" class="project-link">Modrinth →</a>
-            </div>
-
-            <!-- UniversalConfigHub -->
-            <div class="project-card">
-                <i class="fas fa-sliders-h project-icon"></i>
-                <h3>UniversalConfigHub</h3>
-                <p>Web dashboard to manage all your Paper plugin configs. Validation, backups, audit log – directly from localhost.</p>
-                <div class="tech-tags">
-                    <span class="tag">Java</span> <span class="tag">Paper</span> <span class="tag">Web UI</span>
-                </div>
-                <div class="project-thumbs">
-                    <img src="ConfigHub1.png" alt="ConfigHub 1" class="project-thumb">
-                    <img src="ConfigHub2.png" alt="ConfigHub 2" class="project-thumb">
-                </div>
-                <a href="https://modrinth.com/plugin/uch-universal-config-hub" target="_blank" class="project-link">Modrinth →</a>
-            </div>
-
-            <!-- Learning Platform -->
-            <div class="project-card">
-                <i class="fas fa-graduation-cap project-icon"></i>
-                <h3>Learning Platform</h3>
-                <p>School project: an interactive blog-style platform with HTML/CSS lessons, progress tracking, and clean UI.</p>
-                <div class="tech-tags">
-                    <span class="tag">HTML/CSS</span> <span class="tag">JavaScript</span> <span class="tag">GitHub Pages</span>
-                </div>
-                <div class="project-thumbs">
-                    <img src="LearningPlatform1.png" alt="Learning platform 1" class="project-thumb">
-                    <img src="LearningPlatform2.png" alt="Learning platform 2" class="project-thumb">
-                </div>
-                <a href="https://fragmer2.github.io/CollageCompositionBlogSite/" target="_blank" class="project-link">Live demo →</a>
-            </div>
-
+      <h2 class="sec-h">Projects</h2>
+      <div class="card">
+        <div class="card-h"><span>Projects (<span id="proj-count-2">10</span>)</span>
+          <div class="filters" id="filters">
+            <button class="on" data-f="all">All</button>
+            <button data-f="apps">Apps</button>
+            <button data-f="research">Research</button>
+            <button data-f="minecraft">Minecraft</button>
+          </div>
         </div>
+
+        <!-- CampusGo -->
+        <article class="item" data-kind="apps">
+          <div class="figs">
+            <button class="fig" data-src="img/campusgo/01.jpg" data-cap="campusgo.us, the front page"><img src="img/campusgo/01-t.jpg" alt="" loading="lazy"></button>
+            <button class="fig" data-src="img/campusgo/02.jpg" data-cap="The same page on a phone"><img src="img/campusgo/02-t.jpg" alt="" loading="lazy"></button>
+            <button class="fig" data-src="img/campusgo/03.jpg" data-cap="Kitchen terminal: the tablet a restaurant keeps by its receipt printer"><img src="img/campusgo/03-t.jpg" alt="" loading="lazy"></button>
+          </div>
+          <h3>CampusGo: local food delivery for towns the big apps skip</h3>
+          <div class="meta"><span class="tag">Web platform</span><span class="tag line">Live</span><time>Sep 2026 – now</time></div>
+          <div class="stack"><span>Next.js 14</span><span>TypeScript</span><span>Supabase (Postgres)</span><span>Stripe Connect</span><span>Leaflet</span><span>Ubuntu VPS</span></div>
+          <p>Nobody delivers to Sioux Center, and most students don't have a car. CampusGo is my answer, and I run it as a company (CampusGo LLC). Restaurants keep their own prices, drivers keep every tip, and the platform charges a small flat fee per ticket instead of a percentage. One website serves customers, drivers, restaurants and staff.</p>
+          <details>
+            <summary>What's inside</summary>
+            <div>
+              <ul>
+                <li>Dispatch that assigns orders, chains them into runs with delivery windows, and shows drivers on a live map</li>
+                <li>Two restaurants in one order; reusable option groups and meal deals on menus</li>
+                <li>A kitchen terminal on a tablet that prints tickets on a receipt printer</li>
+                <li>Onboarding for restaurants and drivers: documents, vehicles, contracts signed in the browser</li>
+                <li>A finance page that shows where every cent of an order goes: restaurant, driver, platform</li>
+              </ul>
+              <h5>Where it started</h5>
+              <p>The first version was DordtDash, grocery runs for my campus. Instead of paying for your own trip, your order joined a scheduled run to the store, and delivery got cheaper for everyone as more people joined: $1.29 down to $0.69 per order when a run filled up.</p>
+              <h5>Two bugs that only showed up in production</h5>
+              <p><b>Emails that confirmed themselves.</b> Accounts went confirmed seconds after signup, but nobody got the email. The logs showed the link being opened 18 seconds after sending, from an address that wasn't the student's. The university's mail scanner opens every link to check it for malware, and it used up the one-time token. I switched to a six-digit code. A scanner can't type.</p>
+              <p><b>A counter that leaked.</b> The number of orders on each run came from a Postgres view that ran with its creator's privileges, so it read the orders table with row-level security off. Making it run as the caller would have been correct and useless: then each student would only see their own order, and a run with eight people would say "1 joined". I moved the count onto the run itself and keep it up to date with a trigger.</p>
+            </div>
+          </details>
+          <div class="links"><a href="https://campusgo.us" target="_blank" rel="noopener">campusgo.us</a><span>Source is private</span></div>
+        </article>
+
+        <!-- CampusGo app -->
+        <article class="item" data-kind="apps">
+          <div class="figs">
+            <button class="fig" data-src="img/campusgo-app/01.jpg" data-cap="Customer: the food feed"><img src="img/campusgo-app/01-t.jpg" alt="" loading="lazy"></button>
+            <button class="fig" data-src="img/campusgo-app/02.jpg" data-cap="Customer: a restaurant's menu"><img src="img/campusgo-app/02-t.jpg" alt="" loading="lazy"></button>
+            <button class="fig" data-src="img/campusgo-app/03.jpg" data-cap="Customer: order on the way, with the driver"><img src="img/campusgo-app/03-t.jpg" alt="" loading="lazy"></button>
+            <button class="fig" data-src="img/campusgo-app/04.jpg" data-cap="Driver: zones and how busy each one is"><img src="img/campusgo-app/04-t.jpg" alt="" loading="lazy"></button>
+            <button class="fig" data-src="img/campusgo-app/05.jpg" data-cap="Driver: available jobs"><img src="img/campusgo-app/05-t.jpg" alt="" loading="lazy"></button>
+            <button class="fig" data-src="img/campusgo-app/06.jpg" data-cap="Driver: trip preview before taking a job"><img src="img/campusgo-app/06-t.jpg" alt="" loading="lazy"></button>
+          </div>
+          <h3>CampusGo for iOS and Android</h3>
+          <div class="meta"><span class="tag">Mobile app</span><time>Sep 2026 – now</time></div>
+          <div class="stack"><span>Expo SDK 57</span><span>React Native</span><span>TypeScript</span><span>expo-router</span><span>Stripe PaymentSheet</span><span>EAS Build</span></div>
+          <p>One app for everyone. After sign-in it asks the website who you are and shows your part of it: customers get Food, Orders and Account; drivers get Jobs and Earnings; restaurants get Tickets, Menu and Payouts. There is no separate backend. The app talks to the same API as the website, and push notifications go straight to Apple and Google.</p>
+          <div class="links"><span>Source is private</span></div>
+        </article>
+
+        <!-- Volleyball -->
+        <article class="item" data-kind="research apps">
+          <div class="figs">
+            <button class="fig" data-src="img/volleyball/01.jpg" data-cap="3D flight: between two touches the ball is fitted with gravity, height and shadow"><img src="img/volleyball/01-t.jpg" alt="" loading="lazy"></button>
+            <button class="fig" data-src="img/volleyball/02.jpg" data-cap="Court map: everyone on the court seen from above, with the ball's path"><img src="img/volleyball/02-t.jpg" alt="" loading="lazy"></button>
+            <button class="fig" data-src="img/volleyball/03.jpg" data-cap="Pose: 17 body points for every player"><img src="img/volleyball/03-t.jpg" alt="" loading="lazy"></button>
+            <button class="fig" data-src="img/volleyball/04.jpg" data-cap="Court: the camera is calibrated from the court lines, no one marks them"><img src="img/volleyball/04-t.jpg" alt="" loading="lazy"></button>
+            <button class="fig" data-src="img/volleyball/05.jpg" data-cap="Teams and numbers: officials set apart, jersey numbers read off the shirts"><img src="img/volleyball/05-t.jpg" alt="" loading="lazy"></button>
+            <button class="fig" data-src="img/volleyball/06.jpg" data-cap="Play or break: celebrations, time-outs and replays get cut out"><img src="img/volleyball/06-t.jpg" alt="" loading="lazy"></button>
+            <button class="fig" data-src="img/volleyball/07.jpg" data-cap="All layers together"><img src="img/volleyball/07-t.jpg" alt="" loading="lazy"></button>
+          </div>
+          <p class="credit">Match footage: Volleyball World broadcast, Brazil v Japan 2022, used for a non-commercial student demo.</p>
+          <h3>Volleyball AI Studio: live stats by voice, and a computer that watches the match video</h3>
+          <div class="meta"><span class="tag">Research project</span><span class="tag line">Dordt University</span><time>Oct 2026 – now</time></div>
+          <div class="stack"><span>Node.js</span><span>SQLite</span><span>WebSockets</span><span>Python</span><span>ONNX Runtime</span><span>ffmpeg</span></div>
+          <p>A website for our college volleyball team. During a match, stat takers on the bench say stats out loud on their phones ("twelve pass three", "seven ace") and the scoreboard and box score update live on three phones at once. After the match, a video studio on one ordinary Windows PC watches the recording and finds the ball, the players and the court by itself.</p>
+          <details>
+            <summary>Results so far</summary>
+            <div>
+              <ul>
+                <li><b>The ball.</b> A detector, motion and a fine-tuned heatmap network, checked by a verifier trained on our own labels. On held-out checks it keeps 86% of real balls and drops 95% of the clutter.</li>
+                <li><b>3D flights from one camera.</b> Each flight between two touches is fitted with physics and drawn on a court map from above.</li>
+                <li><b>Rallies.</b> Trained on one half of a match, it found 58 of 64 rallies in the other half. In gyms it has never seen, it finds about 65–90%.</li>
+                <li><b>Two cameras.</b> Synced by their sound (GCC-PHAT), so a player one camera misses can be taken from the other.</li>
+              </ul>
+              <p>What I'm working on: getting it to work in ordinary school gyms with a single fixed camera, where volleyball lines are painted over basketball lines.</p>
+            </div>
+          </details>
+          <div class="links"><a href="https://dordtdash.us/project" target="_blank" rel="noopener">Project page with videos</a><span>Source is private</span></div>
+        </article>
+
+        <!-- Gaia BH1 -->
+        <article class="item" data-kind="research">
+          <div class="figs">
+            <button class="fig" data-src="img/gaia/01.jpg" data-cap="Second Oberth burn at the Sun, 0.05 AU: 336 km/s"><img src="img/gaia/01-t.jpg" alt="" loading="lazy"></button>
+            <button class="fig" data-src="img/gaia/02.jpg" data-cap="At Gaia BH1, 172 km from the black hole: 40.6% of the speed of light"><img src="img/gaia/02-t.jpg" alt="" loading="lazy"></button>
+            <button class="fig" data-src="img/gaia/03.jpg" data-cap="Swinging past Jupiter on the way out"><img src="img/gaia/03-t.jpg" alt="" loading="lazy"></button>
+            <button class="fig" data-src="img/gaia/04.jpg" data-cap="The whole simulator: the timeline of 16 phases and the key numbers"><img src="img/gaia/04-t.jpg" alt="" loading="lazy"></button>
+          </div>
+          <h3>Mission to Gaia BH1: how close to the speed of light can gravity get you?</h3>
+          <div class="meta"><span class="tag">Physics simulation</span><span class="tag line">Open source</span><time>Apr 2026</time></div>
+          <div class="stack"><span>JavaScript</span><span>Canvas 2D</span><span>Verlet integration</span></div>
+          <p>A physics project from my senior year. The idea: use gravity instead of fuel. A Venus flyby drops the probe toward the Sun, it burns at perihelion twice (the Oberth effect), uses Jupiter twice, and leaves for Gaia BH1, the nearest known black hole, 1,560 light-years away. There it makes three more burns at 85 km from the black hole, where it is already moving at more than half the speed of light. Every phase is simulated and drawn step by step.</p>
+          <div class="facts">
+            <div><b>0.577c</b><small>speed at closest pass, 3 r<sub>s</sub> = 85 km</small></div>
+            <div><b>17.5×</b><small>Oberth gain from the black hole</small></div>
+            <div><b>1.24M yr</b><small>trip out at 380 km/s</small></div>
+            <div><b>~178k yr</b><small>trip back after the burns</small></div>
+          </div>
+          <div class="links"><a href="https://fragmer2.github.io/TreveltoBlackHole-Model/" target="_blank" rel="noopener">Run the simulation</a><a href="https://github.com/Fragmer2/TreveltoBlackHole-Model" target="_blank" rel="noopener">GitHub</a></div>
+        </article>
+
+        <!-- Calculator -->
+        <article class="item" data-kind="research">
+          <div class="figs">
+            <button class="fig" data-src="img/calculator/01.jpg" data-cap="Engine choice and mass budget"><img src="img/calculator/01-t.jpg" alt="" loading="lazy"></button>
+            <button class="fig" data-src="img/calculator/02.jpg" data-cap="Δv from the Tsiolkovsky equation, and the Oberth gain per burn"><img src="img/calculator/02-t.jpg" alt="" loading="lazy"></button>
+            <button class="fig" data-src="img/calculator/03.jpg" data-cap="Trajectory correction maneuvers"><img src="img/calculator/03-t.jpg" alt="" loading="lazy"></button>
+            <button class="fig" data-src="img/calculator/04.jpg" data-cap="Final speed and travel time"><img src="img/calculator/04-t.jpg" alt="" loading="lazy"></button>
+          </div>
+          <h3>Spacecraft Design Calculator</h3>
+          <div class="meta"><span class="tag">Physics tool</span><span class="tag line">Open source</span><time>Apr 2026</time></div>
+          <div class="stack"><span>JavaScript</span><span>HTML/CSS</span></div>
+          <p>The companion to the Gaia BH1 mission: what the probe would have to be. Pick the engine (ion, chemical or nuclear thermal), move the mass budget sliders (reactor, shielding, radiators, propellant), and it works out Δv from the Tsiolkovsky equation, the gain from each Oberth burn, the fuel for course corrections, and the final speed as a share of the speed of light.</p>
+          <div class="links"><a href="https://fragmer2.github.io/spacecraft_design_calculator/" target="_blank" rel="noopener">Open the calculator</a><a href="https://github.com/Fragmer2/spacecraft_design_calculator" target="_blank" rel="noopener">GitHub</a></div>
+        </article>
+
+        <!-- CampusGo Books -->
+        <article class="item" data-kind="apps">
+          <h3>CampusGo Books: an accounting app you can talk to</h3>
+          <div class="meta"><span class="tag">Desktop app</span><time>Oct 2026</time></div>
+          <div class="stack"><span>Tauri 2</span><span>React</span><span>TypeScript</span><span>Fastify</span><span>SQLite</span><span>GitHub Actions</span></div>
+          <p>The company's books. You write like you talk ("bought a printer, a tablet and an adapter, 116.54"), the assistant drafts the entry and asks about anything missing, and a person posts it. The manual side has the full ledger with debit and credit, P&amp;L by month, estimated tax by IRS period, and exports to CSV, XLSX and PDF. Keys live only on the server, so a lost laptop leaks nothing. The Windows installer is built by GitHub Actions on every change.</p>
+          <div class="links"><span>Internal tool, source is private</span></div>
+        </article>
+
+        <!-- SnackShack -->
+        <article class="item" data-kind="apps">
+          <div class="figs">
+            <button class="fig" data-src="img/snackshack/01.jpg" data-cap="The menu"><img src="img/snackshack/01-t.jpg" alt="" loading="lazy"></button>
+            <button class="fig" data-src="img/snackshack/02.jpg" data-cap="Account page with bonus points"><img src="img/snackshack/02-t.jpg" alt="" loading="lazy"></button>
+            <button class="fig" data-src="img/snackshack/03.jpg" data-cap="Order history"><img src="img/snackshack/03-t.jpg" alt="" loading="lazy"></button>
+            <button class="fig" data-src="img/snackshack/04.jpg" data-cap="Admin dashboard for the café staff"><img src="img/snackshack/04-t.jpg" alt="" loading="lazy"></button>
+          </div>
+          <h3>SnackShack: ordering for my high school's café</h3>
+          <div class="meta"><span class="tag">Web app</span><span class="tag line">Open source</span><time>2025 – Jan 2026</time></div>
+          <div class="stack"><span>JavaScript</span><span>Node.js</span><span>MySQL</span><span>HTML/CSS</span></div>
+          <p>A full ordering system for the café at Western Christian High School, used by students every day. Menu and cart, delivery to the classroom or pickup, card, cash and a bonus points system, coupons, order history, support tickets, and an admin panel for the staff. I stopped supporting it on January 1, 2026.</p>
+          <div class="links"><a href="https://wc-snackshack.net" target="_blank" rel="noopener">wc-snackshack.net</a><a href="https://github.com/Fragmer2/SnackShack" target="_blank" rel="noopener">GitHub</a></div>
+        </article>
+
+        <!-- Plugins -->
+        <article class="item" data-kind="minecraft">
+          <div class="figs">
+            <button class="fig" data-src="img/plugins/01.jpg" data-cap="Chest Spawn: a loot chest dropped into the world"><img src="img/plugins/01-t.jpg" alt="" loading="lazy"></button>
+            <button class="fig" data-src="img/plugins/02.jpg" data-cap="Chest Spawn: the announcement players see"><img src="img/plugins/02-t.jpg" alt="" loading="lazy"></button>
+            <button class="fig" data-src="img/plugins/03.jpg" data-cap="MobMoney: paid for a kill"><img src="img/plugins/03-t.jpg" alt="" loading="lazy"></button>
+            <button class="fig" data-src="img/plugins/04.jpg" data-cap="MobMoney"><img src="img/plugins/04-t.jpg" alt="" loading="lazy"></button>
+            <button class="fig" data-src="img/plugins/06.jpg" data-cap="Config Hub: editing plugin configs in the browser"><img src="img/plugins/06-t.jpg" alt="" loading="lazy"></button>
+          </div>
+          <h3>Minecraft server plugins</h3>
+          <div class="meta"><span class="tag">Plugins</span><span class="tag line">Open source</span><time>2023 – now</time></div>
+          <div class="stack"><span>Java</span><span>Paper / Spigot / Folia</span><span>Vault</span></div>
+          <p>Where I started. I've been working on Chest Spawn since 2023; it and the others are published on Modrinth and run on other people's servers, from version 1.18 up to 26.1.</p>
+          <table>
+            <thead><tr><th>Plugin</th><th>What it does</th><th>Versions</th><th>Downloads</th></tr></thead>
+            <tbody>
+              <tr><td><a href="https://modrinth.com/plugin/mobmoney" target="_blank" rel="noopener">MobMoney</a></td><td>Money for killing mobs, Vault economy, PvP stealing</td><td>1.10 – 26.1</td><td data-slug="mobmoney">3,344</td></tr>
+              <tr><td><a href="https://modrinth.com/plugin/chest-spawn" target="_blank" rel="noopener">Chest Spawn</a></td><td>Random loot chest events, custom loot tables, legendary items, 10 languages</td><td>1.16 – 26.1</td><td data-slug="chest-spawn">1,905</td></tr>
+              <tr><td><a href="https://modrinth.com/plugin/buyer" target="_blank" rel="noopener">Buyer</a></td><td>An NPC buyer: sell resources, finish quests, upgrade your trading</td><td>1.19 – 26.1</td><td data-slug="buyer">645</td></tr>
+              <tr><td><a href="https://modrinth.com/plugin/folia-economy" target="_blank" rel="noopener">Folia Economy</a></td><td>Thread-safe economy for multi-threaded Folia servers</td><td>1.21</td><td data-slug="folia-economy">505</td></tr>
+              <tr><td><a href="https://modrinth.com/plugin/bslib" target="_blank" rel="noopener">BSLib</a></td><td>A library that cuts boilerplate for plugin developers</td><td>1.20 – 1.21</td><td data-slug="bslib">115</td></tr>
+              <tr><td><a href="https://modrinth.com/plugin/uch-universal-config-hub" target="_blank" rel="noopener">Config Hub</a></td><td>A web dashboard to edit every plugin's config, with validation and backups</td><td>1.21 – 26.1</td><td data-slug="uch-universal-config-hub">77</td></tr>
+            </tbody>
+          </table>
+          <div class="links"><a href="https://modrinth.com/user/bogdan6736" target="_blank" rel="noopener">All plugins on Modrinth</a><a href="https://fragmer2.github.io/SMPtutorialSemples/" target="_blank" rel="noopener">Config and command snippets</a></div>
+        </article>
+
+        <!-- BoDa -->
+        <article class="item" data-kind="minecraft">
+          <div class="figs">
+            <button class="fig" data-src="img/boda/01.jpg" data-cap="BoDa website: the front page"><img src="img/boda/01-t.jpg" alt="" loading="lazy"></button>
+            <button class="fig" data-src="img/boda/05.jpg" data-cap="On the server"><img src="img/boda/05-t.jpg" alt="" loading="lazy"></button>
+            <button class="fig" data-src="img/boda/03.jpg" data-cap="How to connect"><img src="img/boda/03-t.jpg" alt="" loading="lazy"></button>
+            <button class="fig" data-src="img/boda/06.jpg" data-cap="On the server"><img src="img/boda/06-t.jpg" alt="" loading="lazy"></button>
+            <button class="fig" data-src="img/boda/04.jpg" data-cap="Donation privileges"><img src="img/boda/04-t.jpg" alt="" loading="lazy"></button>
+            <button class="fig" data-src="img/boda/02.jpg" data-cap="Gallery"><img src="img/boda/02-t.jpg" alt="" loading="lazy"></button>
+            <button class="fig" data-src="img/boda/07.jpg" data-cap="On the server"><img src="img/boda/07-t.jpg" alt="" loading="lazy"></button>
+          </div>
+          <h3>BoDa: my own Minecraft server and its website</h3>
+          <div class="meta"><span class="tag">Server + website</span><time>2025</time></div>
+          <div class="stack"><span>Java</span><span>Paper</span><span>MySQL</span><span>Linux VPS</span><span>HTML/CSS/JS</span></div>
+          <p>A multiplayer server built from scratch, alone: server setup, game modes, an economy on my own plugins, VPS hosting, and a website with a donation store.</p>
+          <div class="links"><a href="https://github.com/Fragmer2/server" target="_blank" rel="noopener">Website source</a></div>
+        </article>
+
+        <!-- CodeLab -->
+        <article class="item" data-kind="apps">
+          <div class="figs">
+            <button class="fig" data-src="img/codelab/01.jpg" data-cap="CodeLab: the landing page"><img src="img/codelab/01-t.jpg" alt="" loading="lazy"></button>
+            <button class="fig" data-src="img/codelab/02.jpg" data-cap="A lesson on HTML document structure"><img src="img/codelab/02-t.jpg" alt="" loading="lazy"></button>
+          </div>
+          <h3>CodeLab: HTML and CSS lessons for beginners</h3>
+          <div class="meta"><span class="tag">School project</span><span class="tag line">Open source</span><time>May 2026</time></div>
+          <div class="stack"><span>JavaScript</span><span>HTML/CSS</span><span>GitHub Pages</span></div>
+          <p>A blog-style learning site with short HTML and CSS lessons and progress tracking.</p>
+          <div class="links"><a href="https://fragmer2.github.io/CollageCompositionBlogSite/" target="_blank" rel="noopener">Live site</a><a href="https://github.com/Fragmer2/CollageCompositionBlogSite" target="_blank" rel="noopener">GitHub</a></div>
+        </article>
+      </div>
     </section>
 
-    <!-- Footer и Lightbox остаются без изменений -->
-    <!-- ... -->
-         <!-- ===== FOOTER ===== -->
-    <footer class="footer" id="footer">
-        <p>&copy; 2026 Bohdan Stepantsov</p>
-        <div class="social-links">
-            <a href="https://github.com/Fragmer2" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
-            <a href="https://discord.gg/3qm57rAB6v" target="_blank" aria-label="Discord"><i class="fab fa-discord"></i></a>
-            <a href="https://www.youtube.com/@Brae-r9e" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-            <a href="https://modrinth.com/user/bogdan6736" target="_blank" aria-label="Modrinth"><i class="fas fa-download"></i></a>
+    <!-- TIMELINE -->
+    <section id="timeline">
+      <h2 class="sec-h">Timeline</h2>
+      <div class="card">
+        <div class="card-b">
+          <div class="aff"><div class="aff-dot">DU</div><div><time>Fall 2026 – present</time><h4>Dordt University</h4><p>Computer Science, class of 2030 · Sioux Center, Iowa</p></div></div>
+          <div class="aff"><div class="aff-dot">CG</div><div><time>Sep 2026 – present</time><h4>CampusGo LLC</h4><p>Founder · website, mobile app, accounting app</p></div></div>
+          <div class="aff"><div class="aff-dot">VB</div><div><time>Oct 2026 – present</time><h4>Volleyball AI Studio</h4><p>Student project for the Dordt volleyball team</p></div></div>
+          <div class="aff"><div class="aff-dot">WC</div><div><time>Graduated May 2026</time><h4>Western Christian High School</h4><p>Hull, Iowa · SnackShack, the Gaia BH1 physics project</p></div></div>
+          <div class="aff"><div class="aff-dot">MC</div><div><time>2023 – present</time><h4>Minecraft plugins</h4><p>Six plugins on Modrinth, the first published in May 2025</p></div></div>
         </div>
-        <p style="margin-top: 0.5rem; color: var(--text-secondary);">
-            Discord community: <a href="https://discord.gg/3qm57rAB6v" style="color: var(--accent);">discord.gg/3qm57rAB6v</a>
-        </p>
-    </footer>
+      </div>
+    </section>
+  </div>
 
-    <!-- ===== LIGHTBOX ===== -->
-    <div class="lightbox" id="lightbox">
-        <div class="lightbox-content">
-            <button class="lightbox-close" id="lightbox-close">&times;</button>
-            <button class="lightbox-arrow prev" id="lightbox-prev">&#8249;</button>
-            <img src="" alt="Screenshot" class="lightbox-image" id="lightbox-img">
-            <button class="lightbox-arrow next" id="lightbox-next">&#8250;</button>
+  <!-- SIDEBAR -->
+  <aside>
+    <div class="card">
+      <div class="card-h">Current institution</div>
+      <div class="card-b">
+        <div class="inst">
+          <div><h4>Dordt University</h4><p>Computer Science</p></div>
+          <div class="logo">DU</div>
         </div>
+        <dl class="kv"><dt>Current position</dt><dd>Student, class of 2030</dd></dl>
+      </div>
+      <div class="sub">Founder, CampusGo LLC</div>
     </div>
 
-    <script>
-        // ===== ЧАСТИЦЫ =====
-        (function() {
-            const canvas = document.getElementById('particles-canvas');
-            const ctx = canvas.getContext('2d');
-            let particles = [];
-            const maxCount = 60;
-            const colors = ['#bb86fc', '#d0a9ff', '#9b6ef4', '#c3a0f5'];
+    <div class="card" id="contact">
+      <div class="card-h">Contact and links</div>
+      <div class="card-b">
+        <div class="person"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></div><div><b><a href="https://github.com/Fragmer2" target="_blank" rel="noopener">GitHub</a></b><small>Fragmer2</small></div></div>
+        <div class="person"><div class="ic"><svg viewBox="0 0 24 24"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18a19.8 19.8 0 0 0 6 3l1.3-2a12.7 12.7 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2a19.7 19.7 0 0 0 6-3c.5-5.1-.8-9.6-3.6-13.6ZM8 15.3c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.5 8 10.5s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg></div><div><b><a href="https://discord.gg/3qm57rAB6v" target="_blank" rel="noopener">Discord</a></b><small>my community server</small></div></div>
+        <div class="person"><div class="ic"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z"/></svg></div><div><b><a href="https://www.youtube.com/@Brae-r9e" target="_blank" rel="noopener">YouTube</a></b><small>@Brae-r9e</small></div></div>
+        <div class="person"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5Zm0 2.3 6.8 3.8L12 11.8 5.2 8.1 12 4.3ZM5 9.8l6 3.3v6.6l-6-3.3V9.8Zm8 9.9v-6.6l6-3.3v6.6l-6 3.3Z"/></svg></div><div><b><a href="https://modrinth.com/user/bogdan6736" target="_blank" rel="noopener">Modrinth</a></b><small>bogdan6736</small></div></div>
+      </div>
+    </div>
 
-            function resize() {
-                canvas.width = window.innerWidth;
-                canvas.height = window.innerHeight;
-            }
-            window.addEventListener('resize', resize);
-            resize();
+    <div class="card">
+      <div class="card-h">Live right now</div>
+      <div class="card-b">
+        <ul class="plain">
+          <li><a href="https://campusgo.us" target="_blank" rel="noopener">campusgo.us</a> <span>· food delivery</span></li>
+          <li><a href="https://dordtdash.us/project" target="_blank" rel="noopener">dordtdash.us/project</a> <span>· volleyball studio</span></li>
+          <li><a href="https://wc-snackshack.net" target="_blank" rel="noopener">wc-snackshack.net</a> <span>· school café</span></li>
+          <li><a href="https://fragmer2.github.io/TreveltoBlackHole-Model/" target="_blank" rel="noopener">Gaia BH1 simulator</a> <span>· physics</span></li>
+        </ul>
+      </div>
+    </div>
 
-            class Particle {
-                constructor() { this.reset(); }
-                reset() {
-                    this.x = Math.random() * canvas.width;
-                    this.y = Math.random() * canvas.height;
-                    this.size = Math.random() * 2.2 + 0.8;
-                    this.speedX = (Math.random() - 0.5) * 0.5;
-                    this.speedY = (Math.random() - 0.5) * 0.5;
-                    this.color = colors[Math.floor(Math.random() * colors.length)];
-                    this.opacity = Math.random() * 0.4 + 0.15;
-                }
-                update() {
-                    this.x += this.speedX;
-                    this.y += this.speedY;
-                    if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) this.reset();
-                }
-                draw() {
-                    ctx.beginPath();
-                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                    ctx.fillStyle = this.color;
-                    ctx.globalAlpha = this.opacity;
-                    ctx.fill();
-                }
-            }
-            for (let i = 0; i < maxCount; i++) particles.push(new Particle());
-            function animate() {
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-                particles.forEach(p => { p.update(); p.draw(); });
-                ctx.globalAlpha = 1;
-                requestAnimationFrame(animate);
-            }
-            animate();
-        })();
+    <div class="card">
+      <div class="card-h">Off the keyboard</div>
+      <div class="card-b">
+        <ul class="plain">
+          <li>Running</li>
+          <li>Volleyball</li>
+          <li>Building PCs</li>
+        </ul>
+      </div>
+    </div>
+  </aside>
+</main>
 
-        // ===== ПЕЧАТЬ ЗАГОЛОВКА =====
-        const heroTitle = document.getElementById('hero-title');
-        const name = 'Bohdan Stepantsov';
-        let index = 0;
-        let cursorElement = null;
+<footer class="wrap">© 2026 Bohdan Stepantsov · updated December 2026</footer>
 
-        function type() {
-            if (index < name.length) {
-                heroTitle.textContent = name.substring(0, index + 1);
-                index++;
-                if (!cursorElement) {
-                    cursorElement = document.createElement('span');
-                    cursorElement.className = 'cursor';
-                    heroTitle.appendChild(cursorElement);
-                }
-                setTimeout(type, 100);
-            } else {
-                if (cursorElement) {
-                    setTimeout(() => {
-                        if (cursorElement) cursorElement.remove();
-                        cursorElement = null;
-                    }, 1800);
-                }
-            }
-        }
-        setTimeout(type, 400);
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Screenshot">
+  <button class="x" id="lb-x" aria-label="Close">×</button>
+  <button class="pv" id="lb-pv" aria-label="Previous">‹</button>
+  <img id="lb-img" alt="">
+  <p id="lb-cap"></p>
+  <button class="nx" id="lb-nx" aria-label="Next">›</button>
+</div>
 
-        // ===== КАСТОМНЫЙ ПЛАВНЫЙ СКРОЛЛ =====
-        function smoothScrollTo(target, offset = 80) {
-            const start = window.pageYOffset;
-            const end = target.getBoundingClientRect().top + start - offset;
-            const duration = 800;
-            let startTime = null;
+<script>
+// Show at most 5 figures per project; the 5th says how many more there are.
+document.querySelectorAll('.figs').forEach(row => {
+  const figs = row.querySelectorAll('.fig');
+  if (figs.length > 5) {
+    figs.forEach((f, i) => { if (i > 4) f.style.display = 'none'; });
+    const more = document.createElement('span');
+    more.className = 'more';
+    more.textContent = '+' + (figs.length - 4);
+    figs[4].appendChild(more);
+  }
+});
 
-            function animation(currentTime) {
-                if (!startTime) startTime = currentTime;
-                const elapsed = currentTime - startTime;
-                const progress = Math.min(elapsed / duration, 1);
-                const ease = progress < 0.5 ? 4 * Math.pow(progress, 3) : 1 - Math.pow(-2 * progress + 2, 3) / 2;
-                window.scrollTo(0, start + (end - start) * ease);
-                if (progress < 1) requestAnimationFrame(animation);
-            }
-            requestAnimationFrame(animation);
-        }
+// Lightbox
+const lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img'), lbCap = document.getElementById('lb-cap');
+let set = [], at = 0;
+function show() {
+  const f = set[at];
+  lbImg.src = f.dataset.src;
+  lbImg.alt = f.dataset.cap || '';
+  lbCap.innerHTML = '';
+  lbCap.textContent = f.dataset.cap || '';
+  if (set.length > 1) {
+    const n = document.createElement('small');
+    n.textContent = (at + 1) + ' / ' + set.length;
+    lbCap.appendChild(n);
+  }
+  document.getElementById('lb-pv').hidden = document.getElementById('lb-nx').hidden = set.length < 2;
+}
+function step(d) { at = (at + d + set.length) % set.length; show(); }
+function close() { lb.classList.remove('open'); document.body.style.overflow = ''; }
+document.addEventListener('click', e => {
+  const f = e.target.closest('.fig');
+  if (!f) return;
+  set = [...f.parentElement.querySelectorAll('.fig')];
+  at = set.indexOf(f);
+  show();
+  lb.classList.add('open');
+  document.body.style.overflow = 'hidden';
+});
+document.getElementById('lb-x').onclick = close;
+document.getElementById('lb-pv').onclick = () => step(-1);
+document.getElementById('lb-nx').onclick = () => step(1);
+lb.addEventListener('click', e => { if (e.target === lb) close(); });
+document.addEventListener('keydown', e => {
+  if (!lb.classList.contains('open')) return;
+  if (e.key === 'Escape') close();
+  if (e.key === 'ArrowRight') step(1);
+  if (e.key === 'ArrowLeft') step(-1);
+});
 
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                const href = this.getAttribute('href');
-                if (href === '#') return;
-                e.preventDefault();
-                const target = document.querySelector(href);
-                if (target) smoothScrollTo(target);
-            });
-        });
+// Filters
+const items = [...document.querySelectorAll('.item')];
+document.getElementById('proj-count').textContent = document.getElementById('proj-count-2').textContent = items.length;
+document.getElementById('filters').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  document.querySelectorAll('#filters button').forEach(x => x.classList.toggle('on', x === b));
+  items.forEach(it => { it.hidden = b.dataset.f !== 'all' && !it.dataset.kind.split(' ').includes(b.dataset.f); });
+});
 
-        // ===== ТЕРМИНАЛ =====
-        const terminalInput = document.getElementById('terminal-input');
-        const terminalOutput = document.getElementById('terminal-output');
+// Underline the tab of the section in view
+const tabs = [...document.querySelectorAll('#tabs a')];
+const io = new IntersectionObserver(es => {
+  es.forEach(en => {
+    if (en.isIntersecting) tabs.forEach(t => t.classList.toggle('on', t.getAttribute('href') === '#' + en.target.id));
+  });
+}, { rootMargin: '-45% 0px -50% 0px' });
+['about', 'projects', 'timeline'].forEach(id => io.observe(document.getElementById(id)));
 
-        function executeCommand(cmd) {
-            terminalOutput.textContent = '';
-            switch(cmd) {
-                case 'about':
-                    smoothScrollTo(document.getElementById('about'));
-                    terminalOutput.textContent = 'Scrolling to About section...';
-                    break;
-                case 'projects':
-                    smoothScrollTo(document.getElementById('projects'));
-                    terminalOutput.textContent = 'Loading projects...';
-                    break;
-                case 'plugins':
-                    window.open('https://modrinth.com/user/bogdan6736', '_blank');
-                    terminalOutput.textContent = 'Opening Modrinth profile...';
-                    break;
-                case 'help':
-                    terminalOutput.textContent = 'Commands: about, projects, plugins, help';
-                    break;
-                default:
-                    terminalOutput.textContent = `"${cmd}" not recognised. Type "help".`;
-            }
-        }
-
-        terminalInput.addEventListener('keydown', function(e) {
-            if (e.key === 'Enter') {
-                const cmd = this.value.trim().toLowerCase();
-                this.value = '';
-                executeCommand(cmd);
-            }
-        });
-
-        // ===== ГАЛЕРЕЯ (ЛАЙТБОКС) =====
-        const lightbox = document.getElementById('lightbox');
-        const lightboxImg = document.getElementById('lightbox-img');
-        const lightboxClose = document.getElementById('lightbox-close');
-        const lightboxPrev = document.getElementById('lightbox-prev');
-        const lightboxNext = document.getElementById('lightbox-next');
-
-        let currentImages = [];
-        let currentIndex = 0;
-
-        function openLightbox(images, idx) {
-            currentImages = images;
-            currentIndex = idx;
-            updateLightboxImage();
-            lightbox.classList.add('active');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeLightbox() {
-            lightbox.classList.remove('active');
-            document.body.style.overflow = '';
-            lightboxImg.src = '';
-        }
-
-        function updateLightboxImage() {
-            if (currentImages.length > 0) {
-                lightboxImg.src = currentImages[currentIndex];
-            }
-            if (currentImages.length <= 1) {
-                lightboxPrev.style.display = 'none';
-                lightboxNext.style.display = 'none';
-            } else {
-                lightboxPrev.style.display = 'block';
-                lightboxNext.style.display = 'block';
-            }
-        }
-
-        function nextImage() {
-            currentIndex = (currentIndex + 1) % currentImages.length;
-            updateLightboxImage();
-        }
-
-        function prevImage() {
-            currentIndex = (currentIndex - 1 + currentImages.length) % currentImages.length;
-            updateLightboxImage();
-        }
-
-        lightboxClose.addEventListener('click', closeLightbox);
-        lightbox.addEventListener('click', function(e) {
-            if (e.target === lightbox) closeLightbox();
-        });
-        lightboxNext.addEventListener('click', nextImage);
-        lightboxPrev.addEventListener('click', prevImage);
-
-        document.addEventListener('keydown', function(e) {
-            if (!lightbox.classList.contains('active')) return;
-            if (e.key === 'Escape') closeLightbox();
-            if (e.key === 'ArrowRight') nextImage();
-            if (e.key === 'ArrowLeft') prevImage();
-        });
-
-        // Клик по миниатюрам
-        document.getElementById('projects').addEventListener('click', function(e) {
-            const thumb = e.target.closest('.project-thumb');
-            if (!thumb) return;
-            e.stopPropagation();
-            const thumbsContainer = thumb.closest('.project-thumbs');
-            const allThumbs = thumbsContainer.querySelectorAll('.project-thumb');
-            const imagesArray = Array.from(allThumbs).map(img => img.src);
-            const clickedIndex = Array.from(allThumbs).indexOf(thumb);
-            openLightbox(imagesArray, clickedIndex);
-        });
-
-        // ===== МОБИЛЬНОЕ МЕНЮ =====
-        const burger = document.getElementById('burger');
-        const navLinks = document.getElementById('navLinks');
-        burger.addEventListener('click', () => navLinks.classList.toggle('active'));
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                if (window.innerWidth <= 768) navLinks.classList.remove('active');
-            });
-        });
-    </script>
+// Fresh download counts from Modrinth (the numbers in the page are the fallback)
+fetch('https://api.modrinth.com/v2/user/bogdan6736/projects')
+  .then(r => r.ok ? r.json() : Promise.reject())
+  .then(list => {
+    let total = 0;
+    list.forEach(p => {
+      total += p.downloads;
+      const cell = document.querySelector('td[data-slug="' + p.slug + '"]');
+      if (cell) cell.textContent = p.downloads.toLocaleString('en-US');
+    });
+    if (total) document.getElementById('dl-total').textContent = total.toLocaleString('en-US');
+  })
+  .catch(() => {});
+</script>
 </body>
 </html>
